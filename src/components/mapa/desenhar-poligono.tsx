@@ -2,7 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Map as MapaLibre } from "maplibre-gl";
-import { maplibregl, temWebgl2 } from "./maplibre";
+import { maplibregl, temWebgl2, textosDoMapa } from "./maplibre";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TerraDraw, TerraDrawPolygonMode } from "terra-draw";
 import { TerraDrawMapLibreGLAdapter } from "terra-draw-maplibre-gl-adapter";
@@ -98,6 +98,7 @@ export default function DesenharPoligono({ onChange, inicial }: Props) {
       center: inicial ? inicial.coordinates[0][0] : CENTRO_INICIAL,
       zoom: 13,
       attributionControl: { compact: true },
+      locale: textosDoMapa("Mapa para desenhar o limite da propriedade"),
       ...(toque && { clickTolerance: TOQUE.cliqueMapa }),
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
@@ -235,7 +236,7 @@ export default function DesenharPoligono({ onChange, inicial }: Props) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] border border-areia bg-mata-900">
+    <div className="superficie-escura overflow-hidden rounded-[var(--radius-card)] border border-areia bg-mata-900">
       {/* Um só anúncio para leitor de tela (a instrução no mapa e o status repetiriam o mesmo) */}
       <p className="sr-only" aria-live="polite">
         {pronto ? `Contorno fechado. Área desenhada: ${formatHectares(area)}.` : instrucao}

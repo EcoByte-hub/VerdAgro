@@ -1,9 +1,10 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { maplibregl, temWebgl2 } from "./maplibre";
+import { maplibregl, temWebgl2, textosDoMapa } from "./maplibre";
 import { useEffect, useRef, useState } from "react";
 import type { PoligonoGeoJSON } from "@/lib/geo/poligono";
+import { cn } from "@/lib/utils";
 import { CORES, ESTILO_SATELITE } from "./estilo";
 import { MapaIndisponivel } from "./mapa-indisponivel";
 
@@ -25,6 +26,8 @@ export default function MapaPropriedade({
       container: ref.current,
       style: ESTILO_SATELITE,
       attributionControl: { compact: true },
+      // O canvas do MapLibre já é uma região nomeada (o "role=img" aqui escondia os botões de zoom)
+      locale: textosDoMapa("Mapa de satélite com o limite da propriedade"),
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
@@ -70,12 +73,5 @@ export default function MapaPropriedade({
     );
   }
 
-  return (
-    <div
-      ref={ref}
-      className={className}
-      role="img"
-      aria-label="Mapa de satélite com o limite da propriedade"
-    />
-  );
+  return <div ref={ref} className={cn("superficie-escura", className)} />;
 }

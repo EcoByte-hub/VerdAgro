@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { RefreshCw } from "lucide-react";
 import { Carregando } from "@/components/app/carregando";
+import { Contador } from "@/components/movimento/contador";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { Button } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
@@ -61,32 +62,34 @@ async function Conteudo() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <Indicador
                 titulo="Produtores"
-                valor={formatNumber(indicadores.produtores)}
+                valor={indicadores.produtores}
                 descricao="Contas de produtores cadastradas."
               />
               <Indicador
                 titulo="Propriedades"
-                valor={formatNumber(indicadores.propriedades)}
+                valor={indicadores.propriedades}
                 descricao="Propriedades rurais cadastradas."
               />
               <Indicador
                 titulo="Hectares cadastrados"
-                valor={`${formatNumber(indicadores.hectares, 2)} ha`}
+                valor={indicadores.hectares}
+                casas={2}
+                sufixo=" ha"
                 descricao="Soma das áreas das propriedades, sem repetir por projeto."
               />
               <Indicador
                 titulo="Projetos"
-                valor={formatNumber(indicadores.projetos)}
+                valor={indicadores.projetos}
                 descricao="Todos os projetos, incluindo os não publicados."
               />
               <Indicador
                 titulo="Empresas"
-                valor={formatNumber(indicadores.empresas)}
+                valor={indicadores.empresas}
                 descricao="Contas de empresas compradoras cadastradas."
               />
               <Indicador
                 titulo="Interesses"
-                valor={formatNumber(indicadores.interesses)}
+                valor={indicadores.interesses}
                 descricao="Manifestações recebidas, em todos os status."
               />
             </div>
@@ -110,13 +113,15 @@ async function Conteudo() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <Indicador
                 titulo="Projetos em validação"
-                valor={formatNumber(indicadores.projetosEmValidacao)}
+                valor={indicadores.projetosEmValidacao}
                 descricao="Somente projetos no estágio atual de validação."
                 selo={<Tag kind="verificacao">Em validação</Tag>}
               />
               <Indicador
                 titulo="Créditos emitidos"
-                valor={`${formatNumber(indicadores.creditosEmitidos, 2)} tCO₂e`}
+                valor={indicadores.creditosEmitidos}
+                casas={2}
+                sufixo=" tCO₂e"
                 descricao="Volume registrado nos projetos em emissão de créditos ou comercialização."
                 selo={<Tag kind="certificado">Emitido</Tag>}
               />
@@ -147,14 +152,19 @@ async function Conteudo() {
 function Indicador({
   titulo,
   valor,
+  casas = 0,
+  sufixo = "",
   descricao,
   selo,
 }: {
   titulo: string;
-  valor: string;
+  valor: number;
+  casas?: number;
+  sufixo?: string;
   descricao: string;
   selo?: React.ReactNode;
 }) {
+  const texto = `${formatNumber(valor, casas)}${sufixo}`;
   return (
     <Card className="min-w-0">
       {selo && <div className="mb-4">{selo}</div>}
@@ -162,10 +172,10 @@ function Indicador({
       <p
         className={cn(
           "mt-3 font-mono font-medium tracking-tight [overflow-wrap:anywhere] text-mata-900 tabular-nums",
-          valor.length > 18 ? "text-lg" : "text-3xl",
+          texto.length > 18 ? "text-lg" : "text-3xl",
         )}
       >
-        {valor}
+        <Contador valor={valor} casas={casas} sufixo={sufixo} />
       </p>
       <p className="mt-2 text-sm text-tinta-soft">{descricao}</p>
     </Card>

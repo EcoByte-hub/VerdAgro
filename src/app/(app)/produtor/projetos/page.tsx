@@ -32,6 +32,8 @@ async function Conteudo() {
         }
       />
 
+      {/* os cards usam h3: este h2 (só para leitor de tela) mantém a ordem dos títulos */}
+      <h2 className="sr-only">Seus projetos</h2>
       {projetos.length ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {projetos.map((p) => (

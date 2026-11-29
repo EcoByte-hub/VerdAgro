@@ -25,7 +25,7 @@ export function InteresseEnviado({ interesse: i }: { interesse: Interesse }) {
   return (
     <Card className="border-mata-900/20">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <CardTitle>Seu interesse</CardTitle>
+        <CardTitle as="h2">Seu interesse</CardTitle>
         <Tag kind="neutro">{ROTULO_STATUS[i.status]}</Tag>
       </div>
       <p className="mt-1 text-sm text-tinta-soft">{SITUACAO[i.status]}</p>

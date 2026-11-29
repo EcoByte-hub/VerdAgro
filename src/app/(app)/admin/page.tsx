@@ -139,7 +139,7 @@ async function Conteudo() {
         </>
       ) : (
         <Card role="alert" className="border-erro/30">
-          <CardTitle>Não foi possível carregar os indicadores</CardTitle>
+          <CardTitle as="h2">Não foi possível carregar os indicadores</CardTitle>
           <p className="mt-2 text-sm text-tinta-soft">
             Os totais estão indisponíveis no momento. Use “Atualizar indicadores” para tentar novamente.
           </p>

@@ -107,7 +107,7 @@ async function Conteudo() {
             <h2 id="resultados" className="mb-3 text-sm font-semibold text-tinta">
               Validação e créditos de carbono
             </h2>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               <Indicador
                 titulo="Projetos em validação"
                 valor={formatNumber(indicadores.projetosEmValidacao)}
@@ -120,16 +120,11 @@ async function Conteudo() {
                 descricao="Volume registrado nos projetos em emissão de créditos ou comercialização."
                 selo={<Tag kind="certificado">Emitido</Tag>}
               />
-              <Card className="border-dashed border-cerrado">
-                <Tag kind="estimativa">Estimativa</Tag>
-                <CardTitle className="mt-4">Volume estimado</CardTitle>
-                <p className="mt-3 text-lg font-semibold text-cerrado">Não disponível</p>
-                <p className="mt-2 text-sm text-tinta-soft">
-                  A plataforma não calcula estimativas de carbono. Diagnósticos e volumes de interesse não são
-                  créditos emitidos.
-                </p>
-              </Card>
             </div>
+            <p className="mt-3 text-xs text-tinta-soft">
+              A plataforma não calcula estimativas de carbono. Os créditos acima são apenas os já emitidos;
+              diagnósticos e volumes de interesse não entram nesse total.
+            </p>
           </section>
         </>
       ) : (

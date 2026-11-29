@@ -53,6 +53,24 @@
       opacity: 0;
     }
   }
+
+  /* Movimento (styleguide da landing, seção 7): revela dado, não decora. Sempre com
+     motion-safe:, para quem pede menos movimento o conteúdo já aparece no lugar. */
+  /* Entrada de blocos: o conteúdo "brota" de baixo (equivale ao AnimatedContent) */
+  --animate-brotar: brotar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes brotar {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  /* Barras de gráfico crescendo a partir da base */
+  --animate-crescer: crescer 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes crescer {
+    from {
+      transform: scaleY(0);
+    }
+  }
 }
 
 @layer base {

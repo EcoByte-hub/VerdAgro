@@ -1,10 +1,11 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { maplibregl } from "./maplibre";
-import { useEffect, useRef } from "react";
+import { maplibregl, temWebgl2 } from "./maplibre";
+import { useEffect, useRef, useState } from "react";
 import type { PoligonoGeoJSON } from "@/lib/geo/poligono";
 import { CORES, ESTILO_SATELITE } from "./estilo";
+import { MapaIndisponivel } from "./mapa-indisponivel";
 
 /** Mapa somente leitura com o contorno da propriedade. */
 export default function MapaPropriedade({
@@ -15,9 +16,11 @@ export default function MapaPropriedade({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Sem WebGL2 o MapLibre lança erro ao criar o mapa: detecta antes e mostra o aviso no lugar
+  const [webgl] = useState(temWebgl2);
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (!webgl || !ref.current) return;
     const map = new maplibregl.Map({
       container: ref.current,
       style: ESTILO_SATELITE,
@@ -56,7 +59,16 @@ export default function MapaPropriedade({
     });
 
     return () => map.remove();
-  }, [poligono]);
+  }, [webgl, poligono]);
+
+  if (!webgl) {
+    return (
+      <MapaIndisponivel poligono={poligono} titulo="Mapa indisponível neste navegador" className={className}>
+        O mapa de satélite precisa de WebGL, que está desligado ou não é suportado aqui. Acima, o contorno
+        salvo da propriedade.
+      </MapaIndisponivel>
+    );
+  }
 
   return (
     <div

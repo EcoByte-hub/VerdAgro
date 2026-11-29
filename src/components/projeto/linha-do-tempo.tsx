@@ -31,21 +31,21 @@ export function LinhaDoTempo({ atual, eventos = [] }: { atual: Estagio; eventos?
             <span
               className={cn(
                 "relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-full font-mono text-xs",
-                concluido ? estilo.feito : "border border-areia bg-palha text-argila",
+                concluido ? estilo.feito : "border border-areia bg-palha text-tinta-soft",
                 i === indiceAtual && "ring-4 ring-broto/30",
               )}
             >
               {concluido && i < indiceAtual ? <Check size={14} strokeWidth={3} /> : i + 1}
             </span>
             <div className="pt-1">
-              <p className={cn("text-sm font-semibold", concluido ? "text-tinta" : "text-argila")}>
+              <p className={cn("text-sm font-semibold", concluido ? "text-tinta" : "text-tinta-soft")}>
                 {estagio.rotulo}
                 {i === indiceAtual && <span className="ml-2 text-xs font-normal text-musgo">(atual)</span>}
               </p>
               <p
                 className={cn(
                   "font-mono text-[10px] tracking-widest uppercase",
-                  concluido ? estilo.texto : "text-argila",
+                  concluido ? estilo.texto : "text-tinta-soft",
                 )}
               >
                 {ROTULO_TIPO[estagio.tipo]}

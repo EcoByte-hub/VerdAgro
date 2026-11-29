@@ -106,7 +106,7 @@ export function BuscaLocal({ onEscolher }: { onEscolher: (local: LocalEncontrado
             }}
             placeholder="Município ou endereço"
             // Esconde o "x" nativo do type="search" (Chrome/Safari): o botão abaixo segue o visual da página
-            className="h-11 w-full rounded-xl border border-palha/20 bg-palha-50 pr-10 pl-9 text-[15px] text-tinta placeholder:text-argila focus:border-broto focus:ring-2 focus:ring-broto/60 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full rounded-xl border border-palha/20 bg-palha-50 pr-10 pl-9 text-[15px] text-tinta placeholder:text-tinta-soft/85 focus:border-broto focus:ring-2 focus:ring-broto/60 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {texto && (
             <button
@@ -114,7 +114,7 @@ export function BuscaLocal({ onEscolher }: { onEscolher: (local: LocalEncontrado
               aria-label="Limpar busca"
               onClick={limparBusca}
               // altura do campo inteira: alvo de toque de 44 px, só o ícone aparece
-              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-argila transition-colors hover:text-tinta focus-visible:text-tinta focus-visible:outline-none"
+              className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-tinta-soft transition-colors hover:text-tinta focus-visible:text-tinta focus-visible:outline-none"
             >
               <X size={16} aria-hidden />
             </button>
@@ -158,7 +158,7 @@ export function BuscaLocal({ onEscolher }: { onEscolher: (local: LocalEncontrado
           ) : (
             <p className="px-4 py-3 text-sm text-tinta-soft">Nada encontrado para “{texto.trim()}”.</p>
           )}
-          <p className="border-t border-areia px-4 py-1.5 text-[10px] text-argila">
+          <p className="border-t border-areia px-4 py-1.5 text-[10px] text-tinta-soft">
             Busca: © colaboradores do OpenStreetMap
           </p>
         </div>

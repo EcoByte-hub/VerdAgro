@@ -72,6 +72,16 @@ Somente o produtor dono responde: de `enviada` para `em_negociacao`, `aceita` ou
 
 Os participantes enviam mensagens por Server Actions com validação Zod (texto sem espaços nas pontas, de 1 a 4.000 caracteres). A autoria vem da sessão; o histórico é ordenado por data e ID. As mensagens continuam disponíveis após a resposta. A conversa é atualizada ao enviar ou pelo botão de atualização; não há assinatura Realtime para mensagens. No modo demonstração, a consulta usa dados identificados e as mutações ficam indisponíveis.
 
+## Interface: movimento, estados e acessibilidade
+
+Segue a seção 7 do styleguide da landing ("o movimento revela dado, não decora"), sem as bibliotecas de animação de lá.
+
+- **Movimento.** Entradas usam `motion-safe:animate-brotar` (e barras de gráfico, `motion-safe:animate-crescer`), definidas em `globals.css` com a curva `--ease-brota`. Com `prefers-reduced-motion`, nada anima e o conteúdo já aparece no lugar.
+- **Quando animar.** `useAnimarAoMontar()` só devolve `true` quando o componente monta no navegador (resultado recém-gerado, navegação dentro do app). Num recarregamento, o que veio do servidor aparece parado, sem piscar.
+- **Números.** `<Contador valor casas sufixo />` (o CountUp da landing) conta quando aparece na tela, uma vez só. O leitor de tela recebe apenas o valor final, e a largura do número fica reservada para o card não "pular".
+- **Estados vazios e de erro.** `EstadoVazio` diz o que falta e o próximo passo. `AvisoDePagina` monta as páginas de 404 e de erro (`app/not-found.tsx`, `app/(app)/not-found.tsx`, `app/(app)/error.tsx`); `/inicio` leva cada papel ao seu painel. Sem WebGL2, os mapas mostram `MapaIndisponivel` com o contorno do polígono em SVG, em vez de derrubar a página.
+- **Acessibilidade.** "Pular para o conteúdo" é o primeiro item do Tab. Em fundos verde-escuros, a classe `superficie-escura` troca o contorno de foco por `broto` (contraste acima de 10:1). Texto e texto de exemplo usam `tinta-soft` (a 85% nos campos), nunca `argila`, que não alcança 4,5:1. Títulos seguem a ordem h1 → h2 → h3 (`CardTitle as="h2"` quando o card vem logo abaixo do título da página). Resultados longos não ficam em regiões `aria-live`: um `role="status"` curto avisa o que aconteceu.
+
 ## Limitações conhecidas
 
 - **Chuva da NASA POWER** vem de modelos de satélite e tende a subestimar a precipitação em relação às estações em solo. Serve como leitura regional, não como medição da fazenda.

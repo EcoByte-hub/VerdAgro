@@ -21,8 +21,15 @@ export async function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
+      {/* Primeiro item do Tab: pula o menu (4 links + sair) direto para o conteúdo */}
+      <a
+        href="#conteudo"
+        className="sr-only z-50 rounded-full bg-broto px-4 py-2 text-sm font-semibold text-mata-900 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Pular para o conteúdo
+      </a>
       {/* Abaixo de lg a navegação desce para uma segunda linha: logo + 4 itens não cabem lado a lado no celular */}
-      <aside className="sticky top-0 z-30 flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-mata-900 px-4 py-3 text-palha lg:h-screen lg:w-64 lg:flex-col lg:flex-nowrap lg:items-stretch lg:justify-start lg:px-5 lg:py-6">
+      <aside className="superficie-escura sticky top-0 z-30 flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-mata-900 px-4 py-3 text-palha lg:h-screen lg:w-64 lg:flex-col lg:flex-nowrap lg:items-stretch lg:justify-start lg:px-5 lg:py-6">
         <Link href={HOME_DO_PAPEL[sessao.papel]} className="shrink-0">
           <Logo variant="negative" />
         </Link>
@@ -58,7 +65,9 @@ export async function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       {/* No modo demonstração não há banco para escutar */}
       {sessao.papel === "produtor" && sessao.modo === "supabase" && <InteressesAoVivo />}
-      <main className="flex-1 px-4 py-8 sm:px-8 lg:px-12 lg:py-10">{children}</main>
+      <main id="conteudo" tabIndex={-1} className="flex-1 px-4 py-8 outline-none sm:px-8 lg:px-12 lg:py-10">
+        {children}
+      </main>
     </div>
   );
 }

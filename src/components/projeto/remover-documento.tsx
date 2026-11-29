@@ -17,7 +17,7 @@ export function RemoverDocumento({ id, nome }: { id: string; nome: string }) {
         type="button"
         aria-label={`Remover ${nome}`}
         onClick={() => setConfirmando(true)}
-        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-argila transition-colors hover:bg-erro/10 hover:text-erro"
+        className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-tinta-soft transition-colors hover:bg-erro/10 hover:text-erro"
       >
         <Trash2 size={16} aria-hidden />
       </button>

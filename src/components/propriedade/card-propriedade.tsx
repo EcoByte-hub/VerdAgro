@@ -22,7 +22,7 @@ export function CardPropriedade({ propriedade }: { propriedade: Propriedade }) {
       </div>
       <div className="flex items-center gap-6">
         <div>
-          <p className="font-mono text-[10px] tracking-widest text-palha/50 uppercase">Área</p>
+          <p className="font-mono text-[10px] tracking-widest text-palha/70 uppercase">Área</p>
           <p className="font-display-soft text-2xl text-broto">{formatHectares(propriedade.areaHa)}</p>
         </div>
         <span className="inline-flex size-10 items-center justify-center rounded-full bg-broto text-mata-900 transition-transform group-hover:rotate-45">

@@ -140,7 +140,9 @@ test("protege as rotas e encerra a sessão demonstrativa", async ({ page }) => {
   await page.goto("/produtor/projetos");
   await expect(page).toHaveURL(/\/empresa$/);
   await page.goto("/marketplace/00000000-0000-4000-8000-000000000000");
-  await expect(page.getByRole("heading", { name: "404", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Não encontramos o que você procurava", exact: true }),
+  ).toBeVisible();
   await page.goto("/empresa");
   await sair(page);
   await page.goto("/empresa");
@@ -152,5 +154,6 @@ test("mostra estado vazio quando os filtros não encontram projetos", async ({ p
   await page.getByRole("link", { name: "Explorar marketplace", exact: true }).click();
   await page.getByRole("textbox", { name: "Buscar", exact: true }).fill("projeto-inexistente-e2e");
   await page.getByRole("button", { name: "Filtrar", exact: true }).click();
-  await expect(page.getByText("Nenhum projeto encontrado com esses filtros.", { exact: true })).toBeVisible();
+  await expect(page.getByText("Nenhum projeto com esses filtros", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Limpar filtros", exact: true })).toBeVisible();
 });

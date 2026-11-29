@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Carregando } from "@/components/app/carregando";
 import Link from "next/link";
-import { Bell, BellRing, MapPinned, Plus } from "lucide-react";
+import { Bell, BellRing, MapPinned, Plus, Sprout } from "lucide-react";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { CardProjeto } from "@/components/projeto/card-projeto";
 import { InteresseRecebido } from "@/components/projeto/interesse-recebido";
 import { CardPropriedade } from "@/components/propriedade/card-propriedade";
 import { buttonClasses } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
+import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { Tag } from "@/components/ui/tag";
 import { exigirPapel } from "@/lib/auth/sessao";
 import { listarInteresses, listarProjetosDoProdutor, listarPropriedades } from "@/lib/dados";
@@ -73,18 +73,16 @@ async function Conteudo() {
             ))}
           </div>
         ) : (
-          <Card className="flex flex-col items-start gap-4 border-dashed">
-            <MapPinned className="text-musgo" />
-            <div>
-              <CardTitle>Cadastre sua primeira propriedade</CardTitle>
-              <p className="mt-1 text-sm text-tinta-soft">
-                Desenhe os limites no mapa e receba um diagnóstico ambiental inicial.
-              </p>
-            </div>
-            <Link href="/produtor/propriedades/nova" className={buttonClasses({ size: "sm" })}>
-              Começar
-            </Link>
-          </Card>
+          <EstadoVazio
+            icone={MapPinned}
+            titulo="Cadastre sua primeira propriedade"
+            descricao="Desenhe os limites no mapa e receba um diagnóstico ambiental inicial."
+            acao={
+              <Link href="/produtor/propriedades/nova" className={buttonClasses({ size: "sm" })}>
+                <Plus size={16} aria-hidden /> Nova propriedade
+              </Link>
+            }
+          />
         )}
       </section>
 
@@ -115,9 +113,19 @@ async function Conteudo() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-tinta-soft">
-            Nenhum projeto ainda. Gere o diagnóstico de uma propriedade para começar.
-          </p>
+          <EstadoVazio
+            icone={Sprout}
+            titulo="Nenhum projeto ainda"
+            descricao="Gere o diagnóstico de uma propriedade para descobrir oportunidades, ou cadastre um projeto direto."
+            acao={
+              <Link
+                href="/produtor/projetos/nova"
+                className={buttonClasses({ variant: "secondary", size: "sm" })}
+              >
+                <Sprout size={16} aria-hidden /> Novo projeto
+              </Link>
+            }
+          />
         )}
       </section>
     </>

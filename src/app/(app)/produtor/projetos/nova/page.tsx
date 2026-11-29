@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Sprout } from "lucide-react";
+import { ArrowLeft, MapPinned, Plus } from "lucide-react";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { buttonClasses } from "@/components/ui/button";
-import { Card, CardEyebrow } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { exigirPapel } from "@/lib/auth/sessao";
 import { listarPropriedades } from "@/lib/dados";
 import type { Pratica } from "@/lib/dados/tipos";
@@ -17,18 +18,14 @@ export const metadata: Metadata = { title: "Novo projeto" };
  * diagnóstico. A prática e o título chegam pré-preenchidos quando a origem é uma
  * oportunidade do diagnóstico (?propriedade=&pratica=&titulo=).
  */
-export default async function NovoProjetoPage({
-  searchParams,
-}: PageProps<"/produtor/projetos/nova">) {
+export default async function NovoProjetoPage({ searchParams }: PageProps<"/produtor/projetos/nova">) {
   const sessao = await exigirPapel("produtor");
   const [sp, propriedades] = await Promise.all([searchParams, listarPropriedades(sessao)]);
 
   const param = (nome: string) => (typeof sp[nome] === "string" ? sp[nome] : null);
   const praticaParam = param("pratica");
   const pratica =
-    praticaParam && (PRATICAS as readonly string[]).includes(praticaParam)
-      ? (praticaParam as Pratica)
-      : null;
+    praticaParam && (PRATICAS as readonly string[]).includes(praticaParam) ? (praticaParam as Pratica) : null;
   const preSelecao = {
     propriedadeId: param("propriedade"),
     titulo: param("titulo")?.slice(0, 120) ?? null,
@@ -39,18 +36,16 @@ export default async function NovoProjetoPage({
     return (
       <>
         <Cabecalho eyebrow="Projetos de carbono" titulo="Novo projeto" />
-        <Card className="flex flex-col items-start gap-4 border-dashed">
-          <Sprout className="text-musgo" />
-          <div>
-            <CardEyebrow>Cadastre uma propriedade primeiro</CardEyebrow>
-            <p className="mt-1 text-sm text-tinta-soft">
-              Todo projeto nasce dentro de uma propriedade: o diagnóstico e a área disponível vêm dela.
-            </p>
-          </div>
-          <Link href="/produtor/propriedades/nova" className={buttonClasses({ size: "sm" })}>
-            Nova propriedade
-          </Link>
-        </Card>
+        <EstadoVazio
+          icone={MapPinned}
+          titulo="Cadastre uma propriedade primeiro"
+          descricao="Todo projeto nasce dentro de uma propriedade: o diagnóstico e a área disponível vêm dela."
+          acao={
+            <Link href="/produtor/propriedades/nova" className={buttonClasses({ size: "sm" })}>
+              <Plus size={16} aria-hidden /> Nova propriedade
+            </Link>
+          }
+        />
       </>
     );
   }

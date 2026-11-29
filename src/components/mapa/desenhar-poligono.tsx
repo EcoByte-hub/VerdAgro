@@ -2,7 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Map as MapaLibre } from "maplibre-gl";
-import { maplibregl } from "./maplibre";
+import { maplibregl, temWebgl2, textosDoMapa } from "./maplibre";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TerraDraw, TerraDrawPolygonMode } from "terra-draw";
 import { TerraDrawMapLibreGLAdapter } from "terra-draw-maplibre-gl-adapter";
@@ -12,6 +12,7 @@ import { areaHectares, type PoligonoGeoJSON } from "@/lib/geo/poligono";
 import { cn, formatHectares } from "@/lib/utils";
 import { BuscaLocal, type LocalEncontrado } from "./busca-local";
 import { CENTRO_INICIAL, CORES, ESTILO_SATELITE } from "./estilo";
+import { MapaIndisponivel } from "./mapa-indisponivel";
 
 type Props = {
   onChange: (poligono: PoligonoGeoJSON | null) => void;
@@ -64,6 +65,8 @@ export default function DesenharPoligono({ onChange, inicial }: Props) {
   const publicado = useRef<string | null>(inicial ? JSON.stringify(inicial) : null);
   // Só roda no navegador (o mapa é carregado com ssr: false)
   const [toque] = useState(() => window.matchMedia("(pointer: coarse)").matches);
+  // Sem WebGL2 o MapLibre lança erro ao criar o mapa: detecta antes e mostra o aviso no lugar
+  const [webgl] = useState(temWebgl2);
   const [pontos, setPontos] = useState<Ponto[]>([]);
   const [area, setArea] = useState<number | null>(inicial ? areaHectares(inicial) : null);
 
@@ -88,13 +91,14 @@ export default function DesenharPoligono({ onChange, inicial }: Props) {
   }, []);
 
   useEffect(() => {
-    if (!ref.current) return;
+    if (!webgl || !ref.current) return;
     const map = new maplibregl.Map({
       container: ref.current,
       style: ESTILO_SATELITE,
       center: inicial ? inicial.coordinates[0][0] : CENTRO_INICIAL,
       zoom: 13,
       attributionControl: { compact: true },
+      locale: textosDoMapa("Mapa para desenhar o limite da propriedade"),
       ...(toque && { clickTolerance: TOQUE.cliqueMapa }),
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
@@ -158,7 +162,7 @@ export default function DesenharPoligono({ onChange, inicial }: Props) {
       mapaRef.current = null;
       map.remove();
     };
-  }, [inicial, toque, sincronizar]);
+  }, [webgl, inicial, toque, sincronizar]);
 
   function concluir() {
     const draw = drawRef.current;
@@ -214,8 +218,25 @@ export default function DesenharPoligono({ onChange, inicial }: Props) {
 
   const botaoEscuro = "border border-palha/20 text-palha hover:bg-palha/10 hover:text-palha";
 
+  if (!webgl) {
+    return inicial ? (
+      <MapaIndisponivel
+        poligono={inicial}
+        titulo={`Limite carregado: ${formatHectares(areaHectares(inicial))}`}
+      >
+        O desenho no mapa precisa de WebGL, indisponível neste navegador, mas este limite já vale para o
+        cadastro.
+      </MapaIndisponivel>
+    ) : (
+      <MapaIndisponivel titulo="O mapa para desenhar não abriu neste navegador">
+        Ele precisa de WebGL, que está desligado ou não é suportado aqui. Use o polígono da fazenda
+        demonstrativa (botão acima) ou abra em outro navegador.
+      </MapaIndisponivel>
+    );
+  }
+
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] border border-areia bg-mata-900">
+    <div className="superficie-escura overflow-hidden rounded-[var(--radius-card)] border border-areia bg-mata-900">
       {/* Um só anúncio para leitor de tela (a instrução no mapa e o status repetiriam o mesmo) */}
       <p className="sr-only" aria-live="polite">
         {pronto ? `Contorno fechado. Área desenhada: ${formatHectares(area)}.` : instrucao}

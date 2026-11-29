@@ -247,7 +247,9 @@ export function SeletorOpcoes({
           estaAberto && "border-musgo ring-2 ring-broto/60",
         )}
       >
-        <span className={cn("truncate", !selecionada && (opcaoVazia ? "text-tinta-soft" : "text-argila"))}>
+        <span
+          className={cn("truncate", !selecionada && (opcaoVazia ? "text-tinta-soft" : "text-tinta-soft/85"))}
+        >
           {selecionada ? (selecionada.sigla ?? selecionada.rotulo) : (opcaoVazia ?? placeholder)}
         </span>
         <ChevronDown
@@ -290,7 +292,7 @@ export function SeletorOpcoes({
                   setAtivo(null);
                 }}
                 onKeyDown={teclar}
-                className="h-11 w-full bg-transparent text-sm text-tinta placeholder:text-argila focus:outline-none"
+                className="h-11 w-full bg-transparent text-sm text-tinta placeholder:text-tinta-soft/85 focus:outline-none"
               />
             </div>
           )}

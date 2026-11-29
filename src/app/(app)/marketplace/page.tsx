@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
-import { Search } from "lucide-react";
+import { Search, SearchX, Store } from "lucide-react";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { CardProjeto } from "@/components/projeto/card-projeto";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
+import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { Input } from "@/components/ui/input";
 import { SeletorOpcoes } from "@/components/ui/seletor-opcoes";
 import { Tag } from "@/components/ui/tag";
@@ -49,6 +51,8 @@ async function Resultados({ searchParams }: { searchParams: PageProps<"/marketpl
     pratica: PRATICAS.includes(sp.pratica as Pratica) ? (sp.pratica as Pratica) : undefined,
   };
 
+  const comFiltro = Boolean(filtros.busca || filtros.uf || filtros.pratica);
+
   const sessao = await exigirPapel("empresa", "produtor", "admin");
   const projetos = await listarMarketplace(sessao, filtros);
 
@@ -87,16 +91,34 @@ async function Resultados({ searchParams }: { searchParams: PageProps<"/marketpl
         </Button>
       </form>
 
+      {/* h2 com a contagem: dá contexto a quem lê e mantém a ordem dos títulos (h1 → h2 → h3 do card) */}
+      <h2 className="mb-3 text-sm font-semibold text-tinta">
+        {projetos.length === 1 ? "1 projeto" : `${projetos.length} projetos`}
+        {comFiltro ? " com esses filtros" : " publicados"}
+      </h2>
       {projetos.length ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {projetos.map((p) => (
             <CardProjeto key={p.id} projeto={p} href={`/marketplace/${p.id}`} />
           ))}
         </div>
+      ) : comFiltro ? (
+        <EstadoVazio
+          icone={SearchX}
+          titulo="Nenhum projeto com esses filtros"
+          descricao="Tente outro estado ou outra prática, ou veja todos os projetos publicados."
+          acao={
+            <Link href="/marketplace" className={buttonClasses({ variant: "secondary", size: "sm" })}>
+              Limpar filtros
+            </Link>
+          }
+        />
       ) : (
-        <p className="rounded-[var(--radius-card)] border border-dashed border-argila p-10 text-center text-tinta-soft">
-          Nenhum projeto encontrado com esses filtros.
-        </p>
+        <EstadoVazio
+          icone={Store}
+          titulo="Ainda não há projetos publicados"
+          descricao="Quando um produtor publicar um projeto, ele aparece aqui com o estágio e a região."
+        />
       )}
     </>
   );

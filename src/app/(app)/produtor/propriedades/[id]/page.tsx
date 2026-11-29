@@ -81,8 +81,9 @@ async function Conteudo({ params }: { params: PageProps<"/produtor/propriedades/
       </div>
 
       <div className="mt-6">
+        {/* Só a propriedade na key: um diagnóstico novo do servidor é absorvido pelo próprio painel */}
         <PainelDiagnostico
-          key={`${p.id}:${diagnostico?.criadoEm ?? (erroDiagnostico ? "erro" : "sem-registro")}`}
+          key={p.id}
           propriedadeId={p.id}
           diagnosticoInicial={diagnostico}
           erroInicial={erroDiagnostico}

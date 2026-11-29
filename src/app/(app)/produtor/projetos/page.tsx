@@ -6,7 +6,7 @@ import { Carregando } from "@/components/app/carregando";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { CardProjeto } from "@/components/projeto/card-projeto";
 import { buttonClasses } from "@/components/ui/button";
-import { Card, CardTitle } from "@/components/ui/card";
+import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { exigirPapel } from "@/lib/auth/sessao";
 import { contarInteressesNovos, listarProjetosDoProdutor } from "@/lib/dados";
 
@@ -32,6 +32,8 @@ async function Conteudo() {
         }
       />
 
+      {/* os cards usam h3: este h2 (só para leitor de tela) mantém a ordem dos títulos */}
+      <h2 className="sr-only">Seus projetos</h2>
       {projetos.length ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {projetos.map((p) => (
@@ -45,18 +47,21 @@ async function Conteudo() {
           ))}
         </div>
       ) : (
-        <Card className="flex flex-col items-start gap-4 border-dashed">
-          <Sprout className="text-musgo" />
-          <div>
-            <CardTitle>Nenhum projeto ainda</CardTitle>
-            <p className="mt-1 text-sm text-tinta-soft">
-              Gere o diagnóstico de uma propriedade para descobrir oportunidades de projeto.
-            </p>
-          </div>
-          <Link href="/produtor" className={buttonClasses({ size: "sm" })}>
-            Ver propriedades
-          </Link>
-        </Card>
+        <EstadoVazio
+          icone={Sprout}
+          titulo="Nenhum projeto ainda"
+          descricao="Gere o diagnóstico de uma propriedade para descobrir oportunidades, ou cadastre um projeto direto."
+          acao={
+            <>
+              <Link href="/produtor/projetos/nova" className={buttonClasses({ size: "sm" })}>
+                <Sprout size={16} aria-hidden /> Novo projeto
+              </Link>
+              <Link href="/produtor" className={buttonClasses({ variant: "secondary", size: "sm" })}>
+                Ver propriedades
+              </Link>
+            </>
+          }
+        />
       )}
     </>
   );

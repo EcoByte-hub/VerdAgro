@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Carregando } from "@/components/app/carregando";
 import Link from "next/link";
-import { Store } from "lucide-react";
+import { Handshake, Store } from "lucide-react";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { CardProjeto } from "@/components/projeto/card-projeto";
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardEyebrow } from "@/components/ui/card";
+import { EstadoVazio } from "@/components/ui/estado-vazio";
 import { Tag } from "@/components/ui/tag";
 import { exigirPapel } from "@/lib/auth/sessao";
 import { listarInteresses, listarMarketplace } from "@/lib/dados";
@@ -58,9 +59,16 @@ async function Conteudo() {
             ))}
           </div>
         ) : (
-          <p className="text-sm text-tinta-soft">
-            Nenhuma negociação ainda. Encontre projetos no marketplace.
-          </p>
+          <EstadoVazio
+            icone={Handshake}
+            titulo="Nenhuma negociação ainda"
+            descricao="Encontre um projeto no marketplace e manifeste interesse: a conversa com o produtor começa aqui."
+            acao={
+              <Link href="/marketplace" className={buttonClasses({ size: "sm" })}>
+                <Store size={16} aria-hidden /> Explorar marketplace
+              </Link>
+            }
+          />
         )}
       </section>
 

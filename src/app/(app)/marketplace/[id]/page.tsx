@@ -121,7 +121,7 @@ async function Conteudo({ params }: { params: PageProps<"/marketplace/[id]">["pa
               <InteresseEnviado interesse={meuInteresse} />
             ) : (
               <Card className="border-mata-900/20">
-                <CardTitle>{recusado ? "Nova proposta" : "Tenho interesse"}</CardTitle>
+                <CardTitle as="h2">{recusado ? "Nova proposta" : "Tenho interesse"}</CardTitle>
                 {recusado ? (
                   <div className="mt-2 mb-4 rounded-2xl bg-areia/50 p-4 text-sm text-tinta">
                     <p>

@@ -9,8 +9,13 @@ export function Card({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-export function CardTitle({ className, ...props }: React.ComponentProps<"h3">) {
-  return <h3 className={cn("font-display-soft text-xl text-mata-900", className)} {...props} />;
+/** `as`: o nível certo depende de onde o card está (logo abaixo do h1 da página, use h2). */
+export function CardTitle({
+  as: Titulo = "h3",
+  className,
+  ...props
+}: React.ComponentProps<"h3"> & { as?: "h2" | "h3" }) {
+  return <Titulo className={cn("font-display-soft text-xl text-mata-900", className)} {...props} />;
 }
 
 export function CardEyebrow({ className, ...props }: React.ComponentProps<"p">) {

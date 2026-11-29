@@ -44,7 +44,9 @@ export function ListaDocumentos({
                 Abrir <ExternalLink size={14} aria-hidden />
               </a>
             ) : (
-              <span className="shrink-0 text-xs text-argila">{demo ? "Demonstrativo" : "Indisponível"}</span>
+              <span className="shrink-0 text-xs text-tinta-soft">
+                {demo ? "Demonstrativo" : "Indisponível"}
+              </span>
             )}
             {podeRemover && <RemoverDocumento id={d.id} nome={d.nome} />}
           </li>

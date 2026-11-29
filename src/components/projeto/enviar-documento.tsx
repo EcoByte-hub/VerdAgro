@@ -127,7 +127,7 @@ export function EnviarDocumento({ projetoId, demo }: { projetoId: string; demo: 
             aria-label="Trocar arquivo"
             onClick={() => setArquivo(null)}
             disabled={enviando}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-argila transition-colors hover:bg-areia hover:text-tinta disabled:opacity-50"
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-tinta-soft transition-colors hover:bg-areia hover:text-tinta disabled:opacity-50"
           >
             <X size={16} aria-hidden />
           </button>

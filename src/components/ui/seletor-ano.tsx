@@ -142,7 +142,7 @@ export function SeletorAno({
         className={cn(
           "inline-flex w-24 items-center justify-between gap-1 rounded-lg border border-areia bg-palha px-2 py-1 text-sm transition-colors hover:border-musgo/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-broto/60",
           estaAberto && "border-musgo ring-2 ring-broto/60",
-          ano === null ? "text-argila" : "font-semibold text-tinta",
+          ano === null ? "text-tinta-soft/85" : "font-semibold text-tinta",
         )}
       >
         {ano ?? placeholder}

@@ -48,20 +48,39 @@ export function PainelDiagnostico({
   const [diagnostico, setDiagnostico] = useState(diagnosticoInicial);
   const [erro, setErro] = useState(erroInicial);
 
+  // Quando o servidor traz outro diagnóstico salvo (depois de gerar, ou ao atualizar a página),
+  // o painel passa a mostrar esse. Ajustar o estado aqui, em vez de remontar o painel com uma
+  // `key` nova, mantém o botão no lugar: o foco do teclado não se perde ao chegar o resultado.
+  const versaoDoServidor = diagnosticoInicial?.criadoEm ?? (erroInicial ? "erro" : "sem-registro");
+  const [versaoVista, setVersaoVista] = useState(versaoDoServidor);
+  if (versaoDoServidor !== versaoVista) {
+    setVersaoVista(versaoDoServidor);
+    setDiagnostico(diagnosticoInicial);
+    setErro(erroInicial);
+  }
+
+  /** só para leitor de tela: o resultado em si é longo demais para ser anunciado */
+  const [aviso, setAviso] = useState("");
   const [pendente, iniciar] = useTransition();
 
   const gerar = () => {
+    // aria-disabled (e não disabled): o botão continua focável e o teclado não perde o lugar
+    if (pendente) return;
+    setAviso("Gerando o diagnóstico. Isso leva alguns segundos.");
     iniciar(async () => {
       setErro(undefined);
       try {
         const resposta = await executarDiagnostico(propriedadeId);
         if (resposta.ok) {
           setDiagnostico({ resultado: resposta.resultado, criadoEm: resposta.criadoEm });
+          setAviso("Diagnóstico pronto. O resultado está logo abaixo.");
         } else {
           setErro(resposta.erro);
+          setAviso("");
         }
       } catch {
         setErro("Não foi possível gerar o diagnóstico agora. Tente novamente.");
+        setAviso("");
       }
     });
   };
@@ -69,9 +88,11 @@ export function PainelDiagnostico({
   return (
     <section
       aria-labelledby="titulo-diagnostico"
-      aria-live="polite"
       className="superficie-escura overflow-hidden rounded-[var(--radius-card)] bg-mata-900 text-palha"
     >
+      <p role="status" className="sr-only">
+        {aviso}
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-mata-700 px-6 py-4">
         <div className="flex items-center gap-2">
           <Sparkles size={18} className="text-broto" aria-hidden />
@@ -79,7 +100,12 @@ export function PainelDiagnostico({
             Diagnóstico Inteligente
           </h2>
         </div>
-        <Button onClick={gerar} disabled={pendente} size="sm">
+        <Button
+          onClick={gerar}
+          aria-disabled={pendente}
+          size="sm"
+          className="aria-disabled:cursor-wait aria-disabled:opacity-70"
+        >
           {pendente ? (
             <Loader2 size={16} className="animate-spin" aria-hidden />
           ) : diagnostico ? (

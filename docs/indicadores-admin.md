@@ -17,9 +17,9 @@ Ela usa as permissões da sessão e mantém as políticas RLS das tabelas.
 | Projetos em validação | Estágio **atual** igual a `validacao`. Eventos antigos não entram. |
 | Créditos emitidos | Soma de `issued_credits` somente em `emissao_creditos` e `comercializacao`, em tCO₂e. Campos nulos somam zero. |
 
-O volume estimado fica separado, com o selo tracejado e a indicação **Não disponível**:
-o modelo atual não armazena estimativas de carbono. Diagnósticos e volumes propostos
-em interesses não entram nos créditos emitidos.
+O painel não exibe volume estimado: o modelo atual não armazena estimativas de carbono.
+Uma nota abaixo dos cards de validação e créditos deixa claro que o total mostra apenas
+créditos emitidos. Diagnósticos e volumes propostos em interesses não entram nesse total.
 
 Os totais são consultados a cada acesso ou clique em **Atualizar indicadores**,
 sem cache compartilhado entre sessões. Uma falha exibe indisponibilidade, sem

@@ -1,6 +1,5 @@
 import { Building2, Tractor, X } from "lucide-react";
-import ScrollReveal from "@/components/reactbits/scroll-reveal";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import CountUp from "@/components/reactbits/count-up";
 import { marketStats, problems } from "./content";
 
@@ -8,19 +7,12 @@ export function Problem() {
   return (
     <section id="problema" className="relative bg-palha py-24 sm:py-28">
       <div className="container-va">
-        <span className="eyebrow text-cerrado">O problema</span>
+        <h2 className="eyebrow text-cerrado">O problema</h2>
 
-        <ScrollReveal
-          containerClassName="mt-6 max-w-5xl"
-          textClassName="font-display text-[clamp(2rem,4.6vw,3.9rem)]! leading-[1.1]! font-normal! tracking-[-0.02em] text-mata-900"
-          baseOpacity={0.12}
-          blurStrength={6}
-          baseRotation={0}
-          wordAnimationEnd="bottom 60%"
-        >
+        <p className="mt-11 mb-5 max-w-5xl font-display text-[clamp(2rem,4.6vw,3.9rem)] leading-[1.1] font-normal tracking-[-0.02em] text-mata-900">
           O mercado de carbono é uma oportunidade real para o agro brasileiro. Mas hoje ele fala uma língua
           que o pequeno e o médio produtor não entendem, e esconde a origem que as empresas precisam enxergar.
-        </ScrollReveal>
+        </p>
 
         {/* Números do mercado */}
         <div className="mt-16 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-areia bg-areia md:grid-cols-3">

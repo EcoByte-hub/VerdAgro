@@ -10,26 +10,71 @@ import { Traceability } from "@/components/landing/traceability";
 import { Business } from "@/components/landing/business";
 import { CTA } from "@/components/landing/cta";
 import { Footer } from "@/components/landing/footer";
+import { FAQ } from "@/components/landing/faq";
+import { PERGUNTAS_FREQUENTES, SITE } from "@/lib/site";
 
-const TITULO = "VerdAgro · Do campo ao crédito de carbono";
+const TITULO = SITE.titulo;
+const DESCRICAO = SITE.descricao;
+
+/** Dados estruturados (schema.org): só fatos que a própria página mostra. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organizacao`,
+      name: SITE.nome,
+      description: SITE.descricao,
+      founder: { "@type": "Organization", name: `Equipe ${SITE.equipe}` },
+      url: SITE.url,
+      logo: `${SITE.url}/icon.svg`,
+      sameAs: [SITE.repositorio],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#site`,
+      name: SITE.nome,
+      url: SITE.url,
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE.url}/#organizacao` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE.nome,
+      url: SITE.url,
+      description: SITE.descricao,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE.url}/#organizacao` },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: PERGUNTAS_FREQUENTES.map((f) => ({
+        "@type": "Question",
+        name: f.pergunta,
+        acceptedAnswer: { "@type": "Answer", text: f.resposta },
+      })),
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
-  description:
-    "Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras de créditos de carbono, com IA, mapas e rastreabilidade. Projeto da equipe EcoByte para o HackBrasil.",
+  description: DESCRICAO,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "VerdAgro",
+    url: "/",
     title: TITULO,
-    description:
-      "Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras de créditos de carbono. Um projeto EcoByte para o HackBrasil.",
+    description: DESCRICAO,
   },
   twitter: {
     card: "summary_large_image",
     title: TITULO,
-    description:
-      "Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras de créditos de carbono.",
+    description: DESCRICAO,
   },
 };
 
@@ -37,6 +82,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <LandingShell>
+      <script
+        type="application/ld+json"
+        // JSON gerado no servidor a partir de constantes; "<" escapado para não fechar a tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
+      />
       <Navbar />
       <main>
         <Hero />
@@ -46,6 +96,7 @@ export default function Home() {
         <Diagnostico />
         <Traceability />
         <Business />
+        <FAQ />
         <CTA />
       </main>
       <Footer />

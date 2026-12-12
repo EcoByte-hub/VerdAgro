@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import SplitText from "@/components/reactbits/split-text";
 import ShinyText from "@/components/reactbits/shiny-text";
-import RotatingText from "@/components/reactbits/rotating-text";
 import Magnet from "@/components/reactbits/magnet";
 import { HeroMap } from "./hero-map";
 
@@ -35,43 +33,24 @@ export function Hero() {
           </div>
 
           <h1 className="h-display mt-8 text-[clamp(3rem,7.4vw,6.25rem)] leading-[0.98] text-mata-900">
-            <SplitText
-              text="Do campo ao"
-              tag="span"
-              className="block! font-normal"
-              textAlign="left"
-              splitType="chars"
-              delay={35}
-              duration={1}
-              trigger="load"
-              mask
-            />
-            <SplitText
-              text="crédito de carbono."
-              tag="span"
-              className="block! pb-[0.12em] font-light text-musgo italic"
-              textAlign="left"
-              splitType="words"
-              delay={120}
-              duration={1}
-              trigger="load"
-              mask
-            />
+            {/* Texto real no HTML do servidor: buscadores e leitores sem JavaScript leem o título.
+                A entrada é só CSS (transform), o texto nunca fica oculto. */}
+            <span className="block overflow-hidden">
+              <span className="block font-normal motion-safe:animate-subir">Do campo ao</span>
+            </span>{" "}
+            <span className="block overflow-hidden pb-[0.12em]">
+              <span className="block font-light text-musgo italic [animation-delay:120ms] motion-safe:animate-subir">
+                crédito de carbono.
+              </span>
+            </span>
           </h1>
 
           <p className="lead mt-8 max-w-xl">
-            Inteligência ambiental e marketplace que conecta{" "}
-            <RotatingText
-              texts={["produtores rurais", "cooperativas", "empresas compradoras"]}
-              highlight
-              highlightColor="#0e2a1f"
-              mainClassName="inline-flex! align-bottom font-semibold"
-              elementLevelClassName="text-broto"
-              staggerDuration={0.012}
-              rotationInterval={2600}
-              effect="slide"
-            />{" "}
-            ao mercado de carbono, com IA, mapas e rastreabilidade de ponta a ponta.
+            O VerdAgro é uma plataforma de inteligência ambiental e vitrine de projetos de carbono que conecta{" "}
+            <strong className="rounded-md bg-mata-900 px-1.5 font-semibold text-broto">
+              produtores rurais e cooperativas
+            </strong>{" "}
+            a empresas compradoras, com IA, mapas e rastreabilidade de ponta a ponta.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -86,19 +65,18 @@ export function Hero() {
             </Link>
           </div>
 
-          <dl className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-mata-900/10 pt-6">
+          <ul className="mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-mata-900/10 pt-6">
             {[
               ["2", "públicos, um ecossistema"],
               ["6", "módulos integrados"],
               ["8", "estágios rastreados"],
             ].map(([n, l]) => (
-              <div key={l}>
-                <dt className="sr-only">{l}</dt>
-                <dd className="font-display text-4xl text-mata-900">{n}</dd>
-                <dd className="mt-1 text-xs leading-snug text-tinta-soft">{l}</dd>
-              </div>
+              <li key={l}>
+                <span className="block font-display text-4xl text-mata-900">{n}</span>{" "}
+                <span className="mt-1 block text-xs leading-snug text-tinta-soft">{l}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
 
         <div className="px-4 sm:px-10 lg:px-4">

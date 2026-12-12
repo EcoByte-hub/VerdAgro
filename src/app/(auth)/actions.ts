@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { COOKIE_DEMO, HOME_DO_PAPEL, type Papel } from "@/lib/auth/rotas";
+import { destinoSeguro } from "@/lib/auth/redirecionamento";
 import { integrations } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,8 +28,8 @@ export async function entrar(_: EstadoForm, formData: FormData): Promise<EstadoF
   });
   if (error) return { erro: "E-mail ou senha incorretos." };
 
-  const voltar = dados.data.voltar;
-  if (voltar?.startsWith("/") && !voltar.startsWith("//")) redirect(voltar);
+  const voltar = destinoSeguro(dados.data.voltar);
+  if (voltar) redirect(voltar);
 
   const { data: perfil } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
   redirect(perfil ? HOME_DO_PAPEL[perfil.role] : "/");
@@ -59,14 +60,24 @@ export async function cadastrar(_: EstadoForm, formData: FormData): Promise<Esta
       },
     },
   });
-  if (error) return { erro: error.message };
+  if (error) {
+    // Mensagem genérica: o texto do provedor permite descobrir quais e-mails já têm conta.
+    console.error("[cadastro]", error.message);
+    return { erro: "Não foi possível criar a conta. Confira os dados ou tente entrar." };
+  }
   redirect(HOME_DO_PAPEL[dados.data.papel]);
 }
 
 /** MODO DEMONSTRAÇÃO: entra com um usuário fictício sem Supabase. */
 export async function entrarDemo(papel: Papel) {
   if (integrations.supabase) redirect("/entrar");
-  (await cookies()).set(COOKIE_DEMO, papel, { httpOnly: true, sameSite: "lax", path: "/" });
+  if (!Object.hasOwn(HOME_DO_PAPEL, papel)) redirect("/entrar");
+  (await cookies()).set(COOKIE_DEMO, papel, {
+    httpOnly: true,
+    sameSite: "lax",
+    path: "/",
+    secure: process.env.NODE_ENV === "production",
+  });
   redirect(HOME_DO_PAPEL[papel]);
 }
 

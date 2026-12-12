@@ -1,5 +1,5 @@
 /** Casos da issue #14, executados por db:verificar somente no Supabase local. */
-export async function verificarIndicadoresAdmin({ q, expect, prod, coop, emp, adm, anon }) {
+export async function verificarIndicadoresAdmin({ q, expect, prod, coop, emp, adm, anon, servico }) {
   const consultar = (token) => q(token, "rpc/indicadores_admin", { method: "POST", body: "{}" });
 
   for (const [papel, token] of [
@@ -83,7 +83,9 @@ export async function verificarIndicadoresAdmin({ q, expect, prod, coop, emp, ad
   if (!propriedade) return;
 
   try {
-    const projetos = await q(prod, "projects", {
+    // Estágio e crédito emitido não são graváveis pela API (grants por coluna); o teste monta
+    // os projetos com a chave de serviço local, como faria o avanço de estágio pelo banco.
+    const projetos = await q(servico, "projects", {
       method: "POST",
       body: JSON.stringify(
         [

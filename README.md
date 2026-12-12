@@ -1,6 +1,8 @@
 # 🌱 VerdAgro
 
-> Plataforma de inteligência ambiental e comercialização de créditos de carbono no agronegócio.
+> O VerdAgro é uma plataforma de inteligência ambiental e vitrine de projetos de carbono que conecta produtores rurais e cooperativas a empresas compradoras. Não emite, não compra e não vende créditos.
+
+**No ar:** https://verdagro-production.up.railway.app (Railway, com Supabase)
 
 **Categoria:** Economia Verde · **Segmento:** AgTech + ClimateTech · **Modelo:** B2B2C
 **Contexto:** projeto do squad **EcoByte** para o **HackBrasil** · A landing page é a página inicial (`/`) da plataforma, trazida de [EcoByte-hub/VerdAgroLP](https://github.com/EcoByte-hub/VerdAgroLP)
@@ -46,7 +48,7 @@ Outros comandos do banco:
 
 ```bash
 npm run db:reset        # recria o banco do zero (migrations + seed)
-npm run db:verificar    # confere 28 regras de segurança (RLS) com os usuários do seed (roda com qualquer dado no banco)
+npm run db:verificar    # confere 76 regras de segurança (RLS) com os usuários do seed (roda com qualquer dado no banco)
 npm run db:tipos        # regenera os tipos TypeScript a partir do schema
 ```
 
@@ -59,11 +61,27 @@ npm run db:tipos        # regenera os tipos TypeScript a partir do schema
 | Z.AI / GLM-5.4 (diagnóstico, preferida) | `ZAI_API_KEY` (opcional `ZAI_MODEL`) | Usa a Claude, se configurada |
 | Claude API (diagnóstico, alternativa) | `ANTHROPIC_API_KEY` (opcional `ANTHROPIC_MODEL`) | Diagnóstico demonstrativo |
 | NASA POWER (clima) | nenhuma | Fixture real de Rio Verde/GO se a API cair |
+| Esri World Imagery (imagem de satélite do mapa base) | nenhuma | Atribuição visível no mapa |
 | Nominatim / OpenStreetMap (busca de local no mapa) | nenhuma | Busca mostra erro; o desenho segue normal. Política de uso: 1 busca/s, sem autocompletar |
+
+### SEO e indexação
+
+| O quê | Variável | Observação |
+|---|---|---|
+| Endereço público (canonical, sitemap, Open Graph, llms.txt) | `NEXT_PUBLIC_SITE_URL` | Padrão: link do Railway |
+| Google Search Console | `GOOGLE_SITE_VERIFICATION` | Só o valor `content` da tag HTML; lida no build |
+| Bing Webmaster Tools | `BING_SITE_VERIFICATION` | Só o valor `content` da meta `msvalidate.01` |
+| IndexNow (Bing e outros) | `INDEXNOW_KEY` | Servida em `/indexnow.txt`; depois do deploy, `npm run indexnow` |
+
+Rotas públicas para buscadores e assistentes: `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/manifest.webmanifest`. A home traz dados estruturados (Organization, WebSite, SoftwareApplication e FAQPage) com o mesmo texto visível da página.
+
+### Segurança
+
+Cabeçalhos em todas as respostas (HSTS, nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy e uma CSP mínima que não afeta o mapa), retorno pós-login só para caminhos internos, mensagens de erro genéricas, limite de diagnóstico (1 por propriedade e 3 por produtor por hora) e permissões por coluna no banco: estágio do projeto e crédito emitido só mudam pela função `avancar_estagio`. Detalhes em `supabase/migrations/20261212140000_grants_por_coluna.sql`.
 
 ## 🧰 Stack
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + PostGIS, Auth, Storage, RLS) · MapLibre GL + Terra Draw · Copernicus Statistical API · NASA POWER · Z.AI (GLM-5.4) / Claude API · Zod · Vitest · Vercel.
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + PostGIS, Auth, Storage, RLS) · MapLibre GL + Terra Draw · Copernicus Statistical API · NASA POWER · Z.AI (GLM-5.4) / Claude API · Zod · Vitest · Playwright · Railway.
 
 Por que cada escolha: [docs/estudo-tecnico.md](docs/estudo-tecnico.md) e [docs/adr](docs/adr).
 

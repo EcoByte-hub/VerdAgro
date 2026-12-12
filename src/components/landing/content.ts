@@ -10,6 +10,7 @@ export const nav = [
   { label: "Diagnóstico", href: "#diagnostico" },
   { label: "Rastreabilidade", href: "#rastreabilidade" },
   { label: "Negócio", href: "#negocio" },
+  { label: "Perguntas", href: "#perguntas" },
 ];
 
 export const carbonBasics = {
@@ -100,7 +101,7 @@ export const audiences = {
       "Mapa interativo com os limites do talhão",
       "Diagnóstico ambiental inicial com IA",
       "Cadastro de projetos, documentos e evidências",
-      "Vitrine no marketplace e propostas de empresas",
+      "Vitrine de projetos e propostas de empresas",
     ],
   },
   empresa: {
@@ -138,14 +139,14 @@ export const modules = [
   },
   {
     n: "04",
-    title: "Marketplace de créditos",
-    text: "Página do projeto com localização aproximada, metodologia, indicadores, status de certificação e volume emitido.",
+    title: "Vitrine de projetos",
+    text: "Página do projeto com localização aproximada, metodologia, indicadores e estágio de certificação. Crédito emitido só aparece depois da verificação independente.",
     icon: "store",
   },
   {
     n: "05",
-    title: "Negociação comercial",
-    text: "Solicitação de contato, envio de propostas, negociação de volumes e histórico, tudo intermediado pela plataforma.",
+    title: "Interesse e conversa",
+    text: "A empresa manifesta interesse, envia proposta e conversa com o produtor, com histórico registrado. O VerdAgro não compra, vende nem guarda crédito.",
     icon: "handshake",
   },
   {
@@ -171,7 +172,7 @@ export const journey = [
   { step: "Produtor", text: "Cadastra uma propriedade demonstrativa de 200 hectares." },
   { step: "Diagnóstico", text: "Recebe mapa e diagnóstico ambiental com oportunidades." },
   { step: "Projeto", text: "Cadastra o projeto, registra práticas e anexa evidências." },
-  { step: "Marketplace", text: "O projeto aparece com dados e estágio de desenvolvimento." },
+  { step: "Vitrine", text: "O projeto aparece com dados e estágio de desenvolvimento." },
   { step: "Empresa", text: "Uma empresa pesquisa projetos e consulta as informações." },
   { step: "Negociação", text: "A empresa manifesta interesse e envia uma solicitação." },
   { step: "Resultado", text: "O produtor recebe o interesse direto no seu painel." },
@@ -191,12 +192,12 @@ export const business = [
     items: ["Assinatura de busca e análise", "Inteligência e relatórios", "Rastreabilidade avançada"],
   },
   {
-    who: "Intermediação",
-    items: ["Comissão sobre transações, quando juridicamente adequada", "Conexão produtor ↔ comprador"],
+    who: "Conexão",
+    items: ["Comissão no futuro, só se a validação jurídica permitir", "Conexão produtor ↔ comprador"],
   },
   {
     who: "Gestão de projetos",
-    items: ["Organização documental e acompanhamento", "Gestão de projetos coletivos"],
+    items: ["Organização documental e acompanhamento", "Projetos coletivos por cooperativa (próximo passo)"],
   },
 ];
 
@@ -206,8 +207,8 @@ export const differentials = [
     text: "Pequenos e médios produtores entram no mercado sem precisar de estrutura técnica própria.",
   },
   {
-    title: "Projetos coletivos",
-    text: "Vários produtores agrupados dividem custos de monitoramento e desenvolvimento.",
+    title: "Projetos coletivos (próximo passo)",
+    text: "A ideia é agrupar vários produtores para dividir custos de monitoramento e desenvolvimento. Ainda não está no produto.",
   },
   {
     title: "Atuamos antes do crédito",

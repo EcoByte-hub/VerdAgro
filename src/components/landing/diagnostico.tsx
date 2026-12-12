@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, FileText, Leaf, Loader2, MapPin, RotateCcw, Sparkles, Sprout } from "lucide-react";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import Magnet from "@/components/reactbits/magnet";
 import { journey } from "./content";
 
@@ -85,7 +85,7 @@ export function Diagnostico() {
                 <span className="size-2.5 rounded-full bg-areia" />
                 <span className="size-2.5 rounded-full bg-areia" />
                 <span className="ml-3 hidden font-mono text-[11px] tracking-wider text-tinta-soft sm:inline">
-                  verdagro.app/diagnostico
+                  Diagnóstico Inteligente
                 </span>
               </div>
               <span className="tag-demo whitespace-nowrap text-tinta-soft">Dados demonstrativos</span>

@@ -98,7 +98,7 @@ Extraídos do documento de concepção e do roteiro da demo:
 
 | Item | Escolha |
 |---|---|
-| Deploy | **Vercel**, conectada ao GitHub (preview por PR) |
+| Deploy | **Railway**, conectado ao GitHub (deploy da `main`); na concepção era a Vercel |
 | Validação | **Zod** (formulários, APIs externas e saída da IA) |
 | Testes | **Vitest** para a lógica pura (cálculos geográficos, clientes de API, schema do diagnóstico) |
 | Lint/format | ESLint (padrão do Next.js) + Prettier |
@@ -107,7 +107,7 @@ Extraídos do documento de concepção e do roteiro da demo:
 ## 4. Stack final
 
 ```
-┌────────────────────────── Vercel ──────────────────────────┐
+┌────────────────────────── Railway ─────────────────────────┐
 │ Next.js (App Router) · React · TypeScript · Tailwind v4    │
 │  ├─ UI: MapLibre GL + Terra Draw, componentes Terra Viva   │
 │  └─ Servidor: route handlers / server actions              │

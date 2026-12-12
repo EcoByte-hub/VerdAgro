@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowRight, FolderGit2 } from "lucide-react";
 import StarBorder from "@/components/reactbits/star-border";
 import Magnet from "@/components/reactbits/magnet";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import { LogoMark } from "@/components/brand/logo";
 
-const REPO = "https://github.com/EcoByte-hub/VerdAgroLP";
+const REPO = "https://github.com/EcoByte-hub/VerdAgro";
 
 export function CTA() {
   return (
@@ -52,6 +52,10 @@ export function CTA() {
                 >
                   <FolderGit2 size={18} /> Ver repositório
                 </StarBorder>
+                <Link href="/cadastro" className="btn bg-mata-900 text-broto hover:bg-mata-800">
+                  Criar conta grátis
+                  <ArrowRight size={18} />
+                </Link>
                 <Magnet padding={50} magnetStrength={3}>
                   <Link
                     href="#diagnostico"

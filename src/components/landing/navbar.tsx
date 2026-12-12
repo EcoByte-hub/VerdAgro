@@ -28,7 +28,8 @@ export function Navbar() {
         aria-label="Navegação principal"
       >
         <Link href="#topo" aria-label="VerdAgro, voltar ao topo">
-          <Logo wordmarkClassName="text-[1.6rem]" />
+          {/* Abaixo de 360 px, o nome volta ao tamanho da plataforma para caber o botão Entrar */}
+          <Logo wordmarkClassName="min-[360px]:text-[1.6rem]" />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -45,9 +46,10 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* Sempre visível: no celular é o único botão da barra além do menu */}
           <Link
             href="/entrar"
-            className="btn-ghost hidden px-5! py-2.5! text-sm text-mata-900 sm:inline-flex"
+            className="btn-ghost px-3! py-2.5! text-sm text-mata-900 min-[360px]:px-4! sm:px-5!"
           >
             Entrar
           </Link>
@@ -83,11 +85,6 @@ export function Navbar() {
             <li className="mt-2">
               <Link href="#contato" onClick={() => setOpen(false)} className="btn-primary w-full">
                 Conheça o projeto
-              </Link>
-            </li>
-            <li className="mt-2">
-              <Link href="/entrar" onClick={() => setOpen(false)} className="btn-ghost w-full text-mata-900">
-                Entrar na plataforma
               </Link>
             </li>
           </ul>

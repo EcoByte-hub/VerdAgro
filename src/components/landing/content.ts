@@ -107,10 +107,10 @@ export const audiences = {
   empresa: {
     label: "Empresa compradora",
     headline: "Encontre projetos com origem clara.",
-    text: "Busque e compare projetos por região, cultura e tipo. Veja indicadores, evidências e o estágio de certificação antes de negociar.",
+    text: "Busque projetos pelo nome ou pelo município e filtre por estado e prática. Veja indicadores, evidências e o estágio de certificação antes de negociar.",
     items: [
       "Perfil empresarial e busca de projetos de carbono",
-      "Filtros por localização, cultura e tipo de projeto",
+      "Busca por nome do projeto ou município e filtros por estado e prática",
       "Indicadores ambientais e documentação disponível",
       "Estágio de certificação e volume efetivamente emitido",
       "Manifestação de interesse, propostas e negociação",
@@ -183,13 +183,17 @@ export const business = [
     who: "Produtores rurais",
     items: [
       "Plano gratuito: cadastro e diagnóstico",
-      "Planos de monitoramento e gestão",
+      "Planos de monitoramento e gestão (planejado)",
       "Estruturação de projetos",
     ],
   },
   {
     who: "Empresas compradoras",
-    items: ["Assinatura de busca e análise", "Inteligência e relatórios", "Rastreabilidade avançada"],
+    items: [
+      "Assinatura de busca e análise (planejado)",
+      "Inteligência e relatórios (planejado)",
+      "Rastreabilidade avançada (planejado)",
+    ],
   },
   {
     who: "Conexão",

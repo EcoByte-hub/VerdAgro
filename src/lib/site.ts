@@ -54,7 +54,7 @@ export const PERGUNTAS_FREQUENTES = [
   {
     pergunta: "Quanto custa para o produtor?",
     resposta:
-      "O cadastro da propriedade, o mapa e o diagnóstico são gratuitos para o produtor. O modelo de negócio prevê assinatura para empresas compradoras.",
+      "O cadastro da propriedade, o mapa e o diagnóstico são gratuitos para o produtor. No MVP, o uso é gratuito e não há pagamentos; o modelo de negócio prevê, no futuro, assinatura para empresas compradoras.",
   },
   {
     pergunta: "Quem desenvolve o VerdAgro?",

@@ -24,9 +24,9 @@ const STEPS = [
 
 const RESULT = {
   indicators: [
-    { label: "Cobertura vegetal", value: "78%" },
     { label: "NDVI médio", value: "0,64" },
-    { label: "Área elegível*", value: "~140 ha" },
+    { label: "NDVI na seca", value: "0,38" },
+    { label: "Chuva no ano", value: "1.620 mm" },
   ],
   identified: ["Plantio direto consolidado", "Rotação soja-milho"],
   opportunities: ["Culturas de cobertura na entressafra", "Recuperação da área de pastagem"],
@@ -234,7 +234,7 @@ export function Diagnostico() {
                       </div>
 
                       <motion.p variants={item} className="text-[11px] leading-relaxed text-palha/50">
-                        * Indicadores ilustrativos. As recomendações têm caráter preliminar e não substituem
+                        Indicadores ilustrativos. As recomendações têm caráter preliminar e não substituem
                         estudos técnicos, metodologias reconhecidas ou certificação independente.
                       </motion.p>
                     </motion.div>

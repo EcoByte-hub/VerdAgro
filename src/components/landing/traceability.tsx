@@ -48,8 +48,8 @@ export function Traceability() {
             </h2>
           </div>
           <p className="text-lg leading-relaxed text-palha/70 lg:pb-2">
-            Cada projeto carrega uma linha do tempo pública com oito estágios. Qualquer pessoa sabe exatamente
-            em que ponto ele está, e o que ainda é estimativa nunca aparece como crédito emitido.
+            Cada projeto carrega uma linha do tempo com oito estágios. Na vitrine, quem tem conta sabe
+            exatamente em que ponto ele está, e o que ainda é estimativa nunca aparece como crédito emitido.
           </p>
         </div>
 

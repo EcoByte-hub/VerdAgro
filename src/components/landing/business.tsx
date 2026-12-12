@@ -15,10 +15,14 @@ export function Business() {
             <h2 className="h-section mt-5 text-mata-900">
               B2B2C: <em className="font-light text-musgo">gratuito para entrar</em>, rentável para escalar.
             </h2>
+            <p className="mt-4 text-[15px] text-tinta-soft">
+              Fontes de receita previstas. No MVP, o uso é gratuito e não há pagamentos.
+            </p>
           </div>
           <p className="lead lg:pb-2">
-            Atraímos produtores com cadastro e diagnóstico gratuitos e monetizamos principalmente serviços
-            empresariais e gestão de projetos. Comissão, só no futuro e se a validação jurídica permitir.
+            Atraímos produtores com cadastro e diagnóstico gratuitos. A receita prevista vem principalmente de
+            serviços empresariais e gestão de projetos. Comissão, só no futuro e se a validação jurídica
+            permitir.
           </p>
         </div>
 

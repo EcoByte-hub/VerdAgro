@@ -11,7 +11,8 @@ Navegador ──► Vercel (Next.js 16)
                     ├─ lib/satelite/copernicus.ts ──► Copernicus Statistical API (NDVI Sentinel-2)
                     ├─ lib/clima/nasa-power.ts ─────► NASA POWER (clima)
                     ├─ indicadores.ts (cálculo determinístico)
-                    └─ ia.ts ───────────────────────► Claude API (saída estruturada)
+                    ├─ ia-zai.ts ───────────────────► Z.AI / GLM-5.4 (JSON mode + Zod), preferida
+                    └─ ia.ts ───────────────────────► Claude API (saída estruturada), alternativa
                │
                ▼  @supabase/ssr (cookies)
             Supabase: Postgres + PostGIS · Auth · Storage · RLS · Realtime
@@ -27,7 +28,7 @@ Cada integração externa tem **reserva demonstrativa**: se a variável de ambie
 2. A server action `executarDiagnostico` confere o papel e carrega a propriedade (RLS).
 3. `gerarDiagnostico` busca, em paralelo, a série mensal de NDVI do polígono e o clima do centróide.
 4. `calcularIndicadores` transforma os dados em números simples (NDVI médio, pico, seca, meses de solo exposto, chuva...).
-5. A IA recebe **apenas** dados informados + indicadores e devolve JSON validado pelo schema Zod.
+5. A IA recebe **apenas** dados informados + indicadores e devolve JSON validado pelo schema Zod. Com `ZAI_API_KEY`, o provedor é a Z.AI (GLM-5.4); senão, a Claude; sem nenhuma chave, o diagnóstico demonstrativo.
 6. O resultado é salvo em `diagnostics` com a origem de cada parte (`sources`).
 
 ## Modelo de dados

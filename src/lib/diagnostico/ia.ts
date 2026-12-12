@@ -2,10 +2,9 @@ import "server-only";
 
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { DiagnosticoRecusadoError } from "./erros";
 import { diagnosticoSchema, type Diagnostico } from "./schema";
 import { SYSTEM_PROMPT } from "./prompt";
-
-export class DiagnosticoRecusadoError extends Error {}
 
 /**
  * Uma única chamada ao Claude com saída estruturada (validada pelo schema Zod).

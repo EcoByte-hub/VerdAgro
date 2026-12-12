@@ -75,6 +75,16 @@ describe("último diagnóstico salvo", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it("lê de volta um diagnóstico gerado pela Z.AI (GLM)", async () => {
+    consulta.maybeSingle.mockResolvedValue({
+      data: { ...registro, sources: { ...registro.sources, ia: "zai" }, model: "glm-5.4" },
+      error: null,
+    });
+    const salvo = await obterUltimoDiagnostico(produtor, propriedadeId);
+    expect(salvo?.resultado.origem.ia).toBe("zai");
+    expect(salvo?.resultado.modelo).toBe("glm-5.4");
+  });
+
   it("busca somente o registro mais recente da propriedade do produtor", async () => {
     await obterUltimoDiagnostico(produtor, propriedadeId);
     expect(consulta.from).toHaveBeenCalledWith("diagnostics");

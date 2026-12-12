@@ -15,6 +15,7 @@ const env = {
   CDSE_CLIENT_ID: "",
   CDSE_CLIENT_SECRET: "",
   ANTHROPIC_API_KEY: "",
+  ZAI_API_KEY: "",
 };
 
 let filho;

@@ -56,13 +56,14 @@ npm run db:tipos        # regenera os tipos TypeScript a partir do schema
 |---|---|---|
 | Supabase (banco, login, arquivos) | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Modo demonstração |
 | Copernicus / Sentinel-2 (NDVI) | `CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET` | Série de NDVI demonstrativa |
-| Claude API (diagnóstico) | `ANTHROPIC_API_KEY` (opcional `ANTHROPIC_MODEL`) | Diagnóstico demonstrativo |
+| Z.AI / GLM-5.4 (diagnóstico, preferida) | `ZAI_API_KEY` (opcional `ZAI_MODEL`) | Usa a Claude, se configurada |
+| Claude API (diagnóstico, alternativa) | `ANTHROPIC_API_KEY` (opcional `ANTHROPIC_MODEL`) | Diagnóstico demonstrativo |
 | NASA POWER (clima) | nenhuma | Fixture real de Rio Verde/GO se a API cair |
 | Nominatim / OpenStreetMap (busca de local no mapa) | nenhuma | Busca mostra erro; o desenho segue normal. Política de uso: 1 busca/s, sem autocompletar |
 
 ## 🧰 Stack
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + PostGIS, Auth, Storage, RLS) · MapLibre GL + Terra Draw · Copernicus Statistical API · NASA POWER · Claude API · Zod · Vitest · Vercel.
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (Postgres + PostGIS, Auth, Storage, RLS) · MapLibre GL + Terra Draw · Copernicus Statistical API · NASA POWER · Z.AI (GLM-5.4) / Claude API · Zod · Vitest · Vercel.
 
 Por que cada escolha: [docs/estudo-tecnico.md](docs/estudo-tecnico.md) e [docs/adr](docs/adr).
 

@@ -36,6 +36,12 @@ const FONTES = [
   { icone: Sparkles, rotulo: "Interpretação com IA" },
 ];
 
+const ROTULO_IA: Record<DiagnosticoSalvo["resultado"]["origem"]["ia"], string> = {
+  zai: "GLM · Z.AI",
+  claude: "Claude",
+  demo: "demo",
+};
+
 export function PainelDiagnostico({
   propriedadeId,
   diagnosticoInicial,
@@ -277,8 +283,7 @@ function Resultado({ r, propriedadeId }: { r: DiagnosticoSalvo["resultado"]; pro
         </Tag>
         <Tag kind="demo" className="whitespace-normal text-palha/70">
           Satélite: {r.origem.ndvi === "sentinel-2" ? "Sentinel-2" : "demo"} · Clima:{" "}
-          {r.origem.clima === "nasa-power" ? "NASA POWER" : "demo"} · IA:{" "}
-          {r.origem.ia === "claude" ? "Claude" : "demo"}
+          {r.origem.clima === "nasa-power" ? "NASA POWER" : "demo"} · IA: {ROTULO_IA[r.origem.ia]}
         </Tag>
       </Surge>
 

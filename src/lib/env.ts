@@ -16,7 +16,18 @@ export const env = {
   cdseClientSecret: value("CDSE_CLIENT_SECRET"),
   anthropicApiKey: value("ANTHROPIC_API_KEY"),
   anthropicModel: value("ANTHROPIC_MODEL") ?? "claude-opus-5-5",
+  zaiApiKey: value("ZAI_API_KEY"),
+  zaiModel: value("ZAI_MODEL") ?? "glm-5.4",
 };
+
+export type ProvedorIa = "zai" | "claude";
+
+/** Com as duas chaves, a Z.AI (GLM) tem preferência; a Claude fica como alternativa. */
+function provedorIa(): ProvedorIa | null {
+  if (env.zaiApiKey) return "zai";
+  if (env.anthropicApiKey) return "claude";
+  return null;
+}
 
 export const integrations = {
   get supabase() {
@@ -26,6 +37,9 @@ export const integrations = {
     return Boolean(env.cdseClientId && env.cdseClientSecret);
   },
   get ia() {
-    return Boolean(env.anthropicApiKey);
+    return provedorIa() !== null;
+  },
+  get provedorIa() {
+    return provedorIa();
   },
 };

@@ -66,7 +66,7 @@ const registroSchema = z.object({
   sources: z.object({
     ndvi: z.enum(["sentinel-2", "demo"]),
     clima: z.enum(["nasa-power", "demo"]),
-    ia: z.enum(["claude", "demo"]),
+    ia: z.enum(["zai", "claude", "demo"]),
   }),
   model: z.string().nullable(),
 });

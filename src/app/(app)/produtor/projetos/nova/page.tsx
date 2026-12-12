@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, MapPinned, Plus } from "lucide-react";
+import { Suspense } from "react";
+import { Carregando } from "@/components/app/carregando";
 import { Cabecalho } from "@/components/app/cabecalho";
 import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,7 +20,21 @@ export const metadata: Metadata = { title: "Novo projeto" };
  * diagnóstico. A prática e o título chegam pré-preenchidos quando a origem é uma
  * oportunidade do diagnóstico (?propriedade=&pratica=&titulo=).
  */
-export default async function NovoProjetoPage({ searchParams }: PageProps<"/produtor/projetos/nova">) {
+export default function NovoProjetoPage({ searchParams }: PageProps<"/produtor/projetos/nova">) {
+  // Sessão e searchParams são dados da requisição: lidos dentro do <Suspense>, o
+  // resto da página entra no shell estático e a navegação não fica bloqueada.
+  return (
+    <Suspense fallback={<Carregando />}>
+      <Conteudo searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function Conteudo({
+  searchParams,
+}: {
+  searchParams: PageProps<"/produtor/projetos/nova">["searchParams"];
+}) {
   const sessao = await exigirPapel("produtor");
   const [sp, propriedades] = await Promise.all([searchParams, listarPropriedades(sessao)]);
 

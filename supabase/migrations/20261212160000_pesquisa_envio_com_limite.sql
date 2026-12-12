@@ -2,7 +2,7 @@
 -- Antes, a chave pública fazia INSERT direto em pesquisa_respostas, sem limite:
 -- dava para encher a tabela em massa e distorcer os números do campo.
 -- Agora o único caminho é a função pesquisa_enviar, que serializa os envios e
--- recusa acima de 30 respostas a cada 10 minutos (o servidor ainda limita por IP).
+-- recusa acima de 200 respostas a cada 10 minutos (o servidor ainda limita por IP).
 
 revoke insert on public.pesquisa_respostas from anon, authenticated;
 drop policy if exists "pesquisa: qualquer um envia" on public.pesquisa_respostas;
@@ -18,7 +18,7 @@ declare
 begin
   perform pg_advisory_xact_lock(hashtext('pesquisa_enviar'));
   if (select count(*) from public.pesquisa_respostas
-       where created_at > now() - interval '10 minutes') >= 30 then
+       where created_at > now() - interval '10 minutes') >= 200 then
     raise exception 'limite de envios da pesquisa atingido' using errcode = 'P0001';
   end if;
 

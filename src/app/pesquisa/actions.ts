@@ -60,7 +60,7 @@ const esquema = z.object({
 export type RespostaPesquisa = z.input<typeof esquema>;
 
 /** Envios por IP nesta instância do servidor; o banco ainda limita o volume total. */
-const LIMITE_POR_IP = 5;
+const LIMITE_POR_IP = 20;
 const JANELA_MS = 10 * 60 * 1000;
 const MAX_IPS_EM_MEMORIA = 5_000;
 const enviosPorIp = new Map<string, number[]>();

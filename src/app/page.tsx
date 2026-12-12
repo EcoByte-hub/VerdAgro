@@ -1,38 +1,54 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
-import { buttonClasses } from "@/components/ui/button";
-import { Tag } from "@/components/ui/tag";
+import type { Metadata } from "next";
+import { LandingShell } from "@/components/landing/shell";
+import { Navbar } from "@/components/landing/navbar";
+import { Hero } from "@/components/landing/hero";
+import { CarbonCredit } from "@/components/landing/carbon-credit";
+import { Problem } from "@/components/landing/problem";
+import { Solution } from "@/components/landing/solution";
+import { Diagnostico } from "@/components/landing/diagnostico";
+import { Traceability } from "@/components/landing/traceability";
+import { Business } from "@/components/landing/business";
+import { CTA } from "@/components/landing/cta";
+import { Footer } from "@/components/landing/footer";
 
+const TITULO = "VerdAgro · Do campo ao crédito de carbono";
+
+export const metadata: Metadata = {
+  title: { absolute: TITULO },
+  description:
+    "Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras de créditos de carbono, com IA, mapas e rastreabilidade. Projeto da equipe EcoByte para o HackBrasil.",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "VerdAgro",
+    title: TITULO,
+    description:
+      "Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras de créditos de carbono. Um projeto EcoByte para o HackBrasil.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITULO,
+    description:
+      "Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras de créditos de carbono.",
+  },
+};
+
+/** Landing page (vinda de EcoByte-hub/VerdAgroLP): apresenta o projeto e leva para a plataforma. */
 export default function Home() {
   return (
-    <main className="relative flex flex-1 flex-col overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid text-mata-900 opacity-[0.04]"
-        aria-hidden
-      />
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 py-10">
-        <Logo />
-        <div className="flex flex-1 flex-col justify-center py-16">
-          <p className="eyebrow text-musgo">Plataforma · MVP</p>
-          <h1 className="mt-5 max-w-3xl font-display-soft text-5xl leading-[1.02] text-mata-900 sm:text-7xl">
-            Do campo ao <em className="font-light text-musgo">crédito de carbono.</em>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-tinta-soft">
-            Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/entrar" className={buttonClasses({ size: "lg" })}>
-              Entrar na plataforma <ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="mt-12 flex flex-wrap gap-2">
-            <Tag kind="estimativa">Estimativa</Tag>
-            <Tag kind="verificacao">Em verificação</Tag>
-            <Tag kind="certificado">Certificado</Tag>
-          </div>
-        </div>
-      </div>
-    </main>
+    <LandingShell>
+      <Navbar />
+      <main>
+        <Hero />
+        <CarbonCredit />
+        <Problem />
+        <Solution />
+        <Diagnostico />
+        <Traceability />
+        <Business />
+        <CTA />
+      </main>
+      <Footer />
+    </LandingShell>
   );
 }

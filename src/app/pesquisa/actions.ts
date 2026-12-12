@@ -62,10 +62,38 @@ export type RespostaPesquisa = z.input<typeof esquema>;
 /** Envios por IP nesta instância do servidor; o banco ainda limita o volume total. */
 const LIMITE_POR_IP = 5;
 const JANELA_MS = 10 * 60 * 1000;
+const MAX_IPS_EM_MEMORIA = 5_000;
 const enviosPorIp = new Map<string, number[]>();
+
+/** Tira da memória os IPs sem envio na janela e, no limite, os mais antigos. */
+function limparMemoria(agora: number) {
+  for (const [chave, tempos] of enviosPorIp) {
+    if (tempos.every((t) => agora - t >= JANELA_MS)) enviosPorIp.delete(chave);
+  }
+  while (enviosPorIp.size >= MAX_IPS_EM_MEMORIA) {
+    const maisAntigo = enviosPorIp.keys().next().value;
+    if (maisAntigo === undefined) break;
+    enviosPorIp.delete(maisAntigo);
+  }
+}
+
+/**
+ * IP do visitante: o último valor do x-forwarded-for, que é o acrescentado pelo proxy da
+ * hospedagem. O primeiro valor vem do próprio cliente e pode ser forjado.
+ */
+function ipDoVisitante(h: Headers): string {
+  const cadeia =
+    h
+      .get("x-forwarded-for")
+      ?.split(",")
+      .map((v) => v.trim())
+      .filter(Boolean) ?? [];
+  return cadeia.at(-1) || h.get("x-real-ip") || "desconhecido";
+}
 
 function excedeuLimite(ip: string): boolean {
   const agora = Date.now();
+  if (!enviosPorIp.has(ip)) limparMemoria(agora);
   const recentes = (enviosPorIp.get(ip) ?? []).filter((t) => agora - t < JANELA_MS);
   if (recentes.length >= LIMITE_POR_IP) {
     enviosPorIp.set(ip, recentes);
@@ -84,8 +112,7 @@ export async function enviarPesquisa(
   if (!integrations.supabase) return { ok: false, erro: "Pesquisa indisponível no momento." };
 
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "desconhecido";
-  if (excedeuLimite(ip))
+  if (excedeuLimite(ipDoVisitante(h)))
     return { ok: false, erro: "Muitos envios seguidos. Tente de novo em alguns minutos." };
 
   const linha = { ...parsed.data };

@@ -43,6 +43,21 @@ const cadastroSchema = z.object({
   papel: z.enum(["produtor", "empresa"], "Escolha o tipo de conta"),
 });
 
+/**
+ * Erros do cadastro que a pessoa consegue resolver e que não revelam se o e-mail já tem conta.
+ * Os outros, inclusive "e-mail já cadastrado", recebem a mensagem genérica.
+ */
+const ERROS_CADASTRO: Partial<Record<string, string>> = {
+  weak_password: "Essa senha é fraca ou já apareceu em vazamentos. Escolha outra, mais longa.",
+  over_email_send_rate_limit: "Muitos cadastros em pouco tempo. Aguarde alguns minutos e tente de novo.",
+  over_request_rate_limit: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.",
+  signup_disabled: "O cadastro de novas contas está desativado no momento.",
+  email_provider_disabled: "O cadastro de novas contas está desativado no momento.",
+  email_address_invalid: "Esse e-mail não é aceito. Confira o endereço ou use outro.",
+  email_address_not_authorized: "Não foi possível enviar o e-mail de confirmação para esse endereço.",
+};
+const ERRO_CADASTRO_GENERICO = "Não foi possível criar a conta. Confira os dados ou tente entrar.";
+
 export async function cadastrar(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
   const dados = cadastroSchema.safeParse(Object.fromEntries(formData));
   if (!dados.success) return { erro: dados.error.issues[0].message };
@@ -61,9 +76,9 @@ export async function cadastrar(_: EstadoForm, formData: FormData): Promise<Esta
     },
   });
   if (error) {
-    // Mensagem genérica: o texto do provedor permite descobrir quais e-mails já têm conta.
-    console.error("[cadastro]", error.message);
-    return { erro: "Não foi possível criar a conta. Confira os dados ou tente entrar." };
+    // A mensagem crua do Supabase diz, por exemplo, se o e-mail já tem conta: fica só no log
+    console.error("[cadastro] signUp recusado:", error.code ?? error.status, error.message);
+    return { erro: (error.code && ERROS_CADASTRO[error.code]) || ERRO_CADASTRO_GENERICO };
   }
   redirect(HOME_DO_PAPEL[dados.data.papel]);
 }

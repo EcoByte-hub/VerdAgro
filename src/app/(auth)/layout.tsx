@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AvisoIframe } from "@/components/auth/aviso-iframe";
 import { Logo } from "@/components/brand/logo";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
@@ -28,7 +29,10 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <Link href="/" className="lg:hidden">
           <Logo />
         </Link>
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">{children}</div>
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
+          <AvisoIframe />
+          {children}
+        </div>
       </main>
     </div>
   );

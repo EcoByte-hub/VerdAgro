@@ -71,17 +71,64 @@ const registroSchema = z.object({
   model: z.string().nullable(),
 });
 
-/** Quantos diagnósticos o produtor gerou, em todas as propriedades, desde `desde` (ISO). */
-export async function contarDiagnosticosDesde(sessao: Sessao, desde: string): Promise<number> {
-  if (sessao.modo === "demo") return 0;
+// ---------------------------------------------------------------------------
+// Limites de uso: cada geração chama satélite, clima e IA (custo e cota externos)
+// ---------------------------------------------------------------------------
+export const INTERVALO_DIAGNOSTICO_MS = 2 * 60 * 1000;
+export const LIMITE_DIAGNOSTICOS_24H = 70;
+const JANELA_DIARIA_MS = 24 * 60 * 60 * 1000;
+
+export const AVISO_INTERVALO_DIAGNOSTICO = "Aguarde alguns minutos antes de gerar de novo.";
+export const AVISO_LIMITE_DIARIO_DIAGNOSTICO = `Você chegou ao limite de ${LIMITE_DIAGNOSTICOS_24H} diagnósticos em 24 horas. Tente de novo amanhã.`;
+
+/**
+ * Decide se dá para gerar outro diagnóstico agora, a partir dos diagnósticos recentes do
+ * produtor (de todas as propriedades dele). Devolve a mensagem de bloqueio ou null.
+ */
+export function avaliarLimiteDiagnostico(
+  recentes: { propriedadeId: string; criadoEm: string }[],
+  propriedadeId: string,
+  agora: number,
+): string | null {
+  const idades = recentes.map((d) => ({ ...d, idade: agora - Date.parse(d.criadoEm) }));
+  // O teto diário vem antes: nesse caso esperar alguns minutos não adianta
+  if (idades.filter((d) => d.idade < JANELA_DIARIA_MS).length >= LIMITE_DIAGNOSTICOS_24H)
+    return AVISO_LIMITE_DIARIO_DIAGNOSTICO;
+  if (idades.some((d) => d.propriedadeId === propriedadeId && d.idade < INTERVALO_DIAGNOSTICO_MS))
+    return AVISO_INTERVALO_DIAGNOSTICO;
+  return null;
+}
+
+/**
+ * Confere os limites antes de chamar as integrações: um diagnóstico por propriedade a cada
+ * 2 minutos e no máximo LIMITE_DIAGNOSTICOS_24H por produtor em 24 horas. O teto é alto de
+ * propósito: na avaliação, várias pessoas podem usar a mesma conta. Lê com o cliente da sessão,
+ * então o RLS só deixa contar os diagnósticos das propriedades do próprio produtor. O modo
+ * demonstração não grava diagnósticos e fica sem limite.
+ */
+export async function verificarLimiteDiagnostico(
+  sessao: Sessao,
+  propriedadeId: string,
+  agora = Date.now(),
+): Promise<string | null> {
+  if (sessao.modo === "demo") return null;
+
   const supabase = await createClient();
-  const { count, error } = await supabase
+  // Os mais recentes primeiro: com o teto atingido, as linhas além dele não mudam a resposta
+  const { data, error } = await supabase
     .from("diagnostics")
-    .select("id, properties!inner(owner_id)", { count: "exact", head: true })
+    .select("property_id, created_at, properties!inner(owner_id)")
     .eq("properties.owner_id", sessao.id)
-    .gte("created_at", desde);
+    .gte("created_at", new Date(agora - JANELA_DIARIA_MS).toISOString())
+    .order("created_at", { ascending: false })
+    .limit(LIMITE_DIAGNOSTICOS_24H);
   if (error) throw error;
-  return count ?? 0;
+
+  return avaliarLimiteDiagnostico(
+    data.map((d) => ({ propriedadeId: d.property_id, criadoEm: d.created_at })),
+    propriedadeId,
+    agora,
+  );
 }
 
 /** Lê o snapshot salvo. Não chama as integrações que geram o diagnóstico. */

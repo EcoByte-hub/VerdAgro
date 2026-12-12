@@ -16,7 +16,19 @@ export const env = {
   cdseClientSecret: value("CDSE_CLIENT_SECRET"),
   anthropicApiKey: value("ANTHROPIC_API_KEY"),
   anthropicModel: value("ANTHROPIC_MODEL") ?? "claude-opus-5-5",
+  zaiApiKey: value("ZAI_API_KEY"),
+  zaiModel: value("ZAI_MODEL") ?? "glm-4.6",
+  zaiBaseUrl: value("ZAI_BASE_URL") ?? "https://api.z.ai/api/paas/v4",
 };
+
+/** Provedor de IA do diagnóstico: Claude tem prioridade; sem ele, Z.AI; sem nenhum, demonstração. */
+export type ProvedorIa = "claude" | "zai";
+
+export function provedorIa(): ProvedorIa | null {
+  if (env.anthropicApiKey) return "claude";
+  if (env.zaiApiKey) return "zai";
+  return null;
+}
 
 export const integrations = {
   get supabase() {
@@ -26,6 +38,6 @@ export const integrations = {
     return Boolean(env.cdseClientId && env.cdseClientSecret);
   },
   get ia() {
-    return Boolean(env.anthropicApiKey);
+    return provedorIa() !== null;
   },
 };

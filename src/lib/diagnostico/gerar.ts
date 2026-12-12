@@ -4,10 +4,11 @@ import { buscarClima, resumirClima, type ResumoClimatico } from "@/lib/clima/nas
 import { DIAGNOSTICO_DEMO } from "@/lib/demo/diagnostico-demo";
 import climaDemo from "@/lib/demo/dados/nasa-power-rio-verde-2024.json";
 import { NDVI_DEMO } from "@/lib/demo/ndvi-demo";
-import { env, integrations } from "@/lib/env";
+import { env, integrations, provedorIa } from "@/lib/env";
 import { centroide, type PoligonoGeoJSON } from "@/lib/geo/poligono";
 import { buscarNdvi, type SerieNdvi } from "@/lib/satelite/copernicus";
 import { gerarDiagnosticoComIA } from "./ia";
+import { gerarDiagnosticoComZai } from "./ia-zai";
 import { calcularIndicadores, type Indicadores } from "./indicadores";
 import { montarMensagem, type DadosPropriedade } from "./prompt";
 import type { Diagnostico } from "./schema";
@@ -15,7 +16,7 @@ import type { Diagnostico } from "./schema";
 export type OrigemDados = {
   ndvi: "sentinel-2" | "demo";
   clima: "nasa-power" | "demo";
-  ia: "claude" | "demo";
+  ia: "claude" | "zai" | "demo";
 };
 
 export type ResultadoDiagnostico = {
@@ -61,15 +62,24 @@ export async function gerarDiagnostico(
   let modelo: string | null = null;
   let origemIa: OrigemDados["ia"] = "demo";
 
-  if (integrations.ia) {
+  const provedor = provedorIa();
+  if (integrations.ia && provedor) {
     try {
-      const r = await gerarDiagnosticoComIA(montarMensagem(propriedade, indicadores, ndvi.fonte), {
-        apiKey: env.anthropicApiKey!,
-        model: env.anthropicModel,
-      });
+      const mensagem = montarMensagem(propriedade, indicadores, ndvi.fonte);
+      const r =
+        provedor === "claude"
+          ? await gerarDiagnosticoComIA(mensagem, {
+              apiKey: env.anthropicApiKey!,
+              model: env.anthropicModel,
+            })
+          : await gerarDiagnosticoComZai(mensagem, {
+              apiKey: env.zaiApiKey!,
+              model: env.zaiModel,
+              baseUrl: env.zaiBaseUrl,
+            });
       diagnostico = r.diagnostico;
       modelo = r.modelo;
-      origemIa = "claude";
+      origemIa = provedor;
     } catch (e) {
       falhas.push(`IA: ${(e as Error).message}`);
     }

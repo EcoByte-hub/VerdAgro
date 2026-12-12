@@ -56,7 +56,8 @@ npm run db:tipos        # regenera os tipos TypeScript a partir do schema
 |---|---|---|
 | Supabase (banco, login, arquivos) | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Modo demonstração |
 | Copernicus / Sentinel-2 (NDVI) | `CDSE_CLIENT_ID`, `CDSE_CLIENT_SECRET` | Série de NDVI demonstrativa |
-| Claude API (diagnóstico) | `ANTHROPIC_API_KEY` (opcional `ANTHROPIC_MODEL`) | Diagnóstico demonstrativo |
+| Claude API (diagnóstico) | `ANTHROPIC_API_KEY` (opcional `ANTHROPIC_MODEL`) | Usa a Z.AI, se configurada |
+| Z.AI / GLM (diagnóstico, alternativa ao Claude) | `ZAI_API_KEY` (opcionais `ZAI_MODEL`, `ZAI_BASE_URL`) | Diagnóstico demonstrativo |
 | NASA POWER (clima) | nenhuma | Fixture real de Rio Verde/GO se a API cair |
 | Nominatim / OpenStreetMap (busca de local no mapa) | nenhuma | Busca mostra erro; o desenho segue normal. Política de uso: 1 busca/s, sem autocompletar |
 

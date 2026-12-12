@@ -15,3 +15,8 @@ O documento exige que a IA **não invente estimativas de captura de carbono** ne
 ## Consequências
 - Respostas previsíveis e fáceis de exibir.
 - Custo por diagnóstico; o resultado é salvo no banco e reaproveitado.
+
+## Adendo (12/12/2026): Z.AI como provedor alternativo
+- Se `ANTHROPIC_API_KEY` estiver vazia e `ZAI_API_KEY` estiver definida, o diagnóstico usa a Z.AI (modelos GLM) pela API compatível com OpenAI (`src/lib/diagnostico/ia-zai.ts`).
+- O guarda-corpo é o mesmo: o modelo recebe o JSON Schema gerado do schema Zod, responde em `json_object`, e a resposta só é aceita se passar pelo `diagnosticoSchema`. Sem campo de CO₂, crédito, receita ou certificação.
+- O Claude tem prioridade quando as duas chaves existem. A origem fica registrada no diagnóstico (`ia: "claude" | "zai" | "demo"`) e aparece na tela.

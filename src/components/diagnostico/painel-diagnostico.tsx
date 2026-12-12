@@ -278,7 +278,7 @@ function Resultado({ r, propriedadeId }: { r: DiagnosticoSalvo["resultado"]; pro
         <Tag kind="demo" className="whitespace-normal text-palha/70">
           Satélite: {r.origem.ndvi === "sentinel-2" ? "Sentinel-2" : "demo"} · Clima:{" "}
           {r.origem.clima === "nasa-power" ? "NASA POWER" : "demo"} · IA:{" "}
-          {r.origem.ia === "claude" ? "Claude" : "demo"}
+          {r.origem.ia === "claude" ? "Claude" : r.origem.ia === "zai" ? "GLM (Z.AI)" : "demo"}
         </Tag>
       </Surge>
 

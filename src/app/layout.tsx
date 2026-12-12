@@ -52,7 +52,8 @@ export const metadata: Metadata = {
   },
   // Tags de verificação do Google Search Console e do Bing Webmaster Tools (só saem se configuradas).
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    // Token público da propriedade no Google Search Console (fica no HTML de qualquer forma).
+    google: process.env.GOOGLE_SITE_VERIFICATION || "Wt5It4IGbKi4RHYU2lhdwRAjEZderhAPA6_8D1HhZjM",
     other: process.env.BING_SITE_VERIFICATION
       ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
       : undefined,

@@ -4,7 +4,7 @@
  * nome e a descrição sejam os mesmos em todo lugar.
  */
 
-const url = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://verdagro-production.up.railway.app").replace(
+const url = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://verdagro.app.br").replace(
   /\/+$/,
   "",
 );

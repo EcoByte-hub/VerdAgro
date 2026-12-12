@@ -15,6 +15,7 @@ const { createClient, consulta } = vi.hoisted(() => ({
     from: vi.fn(),
     select: vi.fn(),
     eq: vi.fn(),
+    gte: vi.fn(),
     order: vi.fn(),
     limit: vi.fn(),
     maybeSingle: vi.fn(),
@@ -24,7 +25,14 @@ const { createClient, consulta } = vi.hoisted(() => ({
 }));
 vi.mock("@/lib/supabase/server", () => ({ createClient }));
 
-import { obterUltimoDiagnostico } from "./diagnosticos";
+import {
+  AVISO_INTERVALO_DIAGNOSTICO,
+  AVISO_LIMITE_DIARIO_DIAGNOSTICO,
+  avaliarLimiteDiagnostico,
+  LIMITE_DIAGNOSTICOS_24H,
+  obterUltimoDiagnostico,
+  verificarLimiteDiagnostico,
+} from "./diagnosticos";
 import { salvarDiagnostico } from "./index";
 
 const produtor: Sessao = { modo: "supabase", papel: "produtor", ...USUARIOS_DEMO.produtor };
@@ -42,7 +50,7 @@ const registro = {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  for (const metodo of ["from", "select", "eq", "order", "limit", "insert"] as const) {
+  for (const metodo of ["from", "select", "eq", "gte", "order", "limit", "insert"] as const) {
     consulta[metodo].mockReturnValue(consulta);
   }
   consulta.maybeSingle.mockResolvedValue({ data: registro, error: null });
@@ -210,6 +218,89 @@ describe("data de gravação", () => {
         modelo: null,
       }),
     ).toBeNull();
+    expect(createClient).not.toHaveBeenCalled();
+  });
+});
+
+describe("limite de uso do diagnóstico", () => {
+  const agora = Date.parse("2026-12-12T12:00:00Z");
+  const outraPropriedade = "outra-propriedade";
+  const haMinutos = (minutos: number) => new Date(agora - minutos * 60_000).toISOString();
+  const diagnosticos = (quantidade: number, propriedade = outraPropriedade, minutos = 60) =>
+    Array.from({ length: quantidade }, () => ({ propriedadeId: propriedade, criadoEm: haMinutos(minutos) }));
+
+  it("pede para aguardar se a propriedade teve diagnóstico há menos de 2 minutos", () => {
+    const recentes = [{ propriedadeId, criadoEm: haMinutos(1.5) }];
+    expect(avaliarLimiteDiagnostico(recentes, propriedadeId, agora)).toBe(AVISO_INTERVALO_DIAGNOSTICO);
+    expect(AVISO_INTERVALO_DIAGNOSTICO).toBe("Aguarde alguns minutos antes de gerar de novo.");
+  });
+
+  it("libera a propriedade depois de 2 minutos e não bloqueia outra propriedade", () => {
+    expect(
+      avaliarLimiteDiagnostico([{ propriedadeId, criadoEm: haMinutos(2) }], propriedadeId, agora),
+    ).toBeNull();
+    expect(
+      avaliarLimiteDiagnostico(
+        [{ propriedadeId: outraPropriedade, criadoEm: haMinutos(0.5) }],
+        propriedadeId,
+        agora,
+      ),
+    ).toBeNull();
+  });
+
+  it("bloqueia ao atingir o teto do produtor em 24 horas, somando todas as propriedades", () => {
+    const teto = LIMITE_DIAGNOSTICOS_24H;
+    expect(teto).toBe(70);
+    expect(avaliarLimiteDiagnostico(diagnosticos(teto - 1), propriedadeId, agora)).toBeNull();
+    expect(avaliarLimiteDiagnostico(diagnosticos(teto), propriedadeId, agora)).toBe(
+      AVISO_LIMITE_DIARIO_DIAGNOSTICO,
+    );
+    // Com os dois limites, avisa o diário: esperar alguns minutos não resolveria
+    expect(avaliarLimiteDiagnostico(diagnosticos(teto, propriedadeId, 1), propriedadeId, agora)).toBe(
+      AVISO_LIMITE_DIARIO_DIAGNOSTICO,
+    );
+  });
+
+  it("não conta diagnósticos com mais de 24 horas", () => {
+    expect(
+      avaliarLimiteDiagnostico(
+        diagnosticos(LIMITE_DIAGNOSTICOS_24H, outraPropriedade, 24 * 60),
+        propriedadeId,
+        agora,
+      ),
+    ).toBeNull();
+  });
+
+  it("conta só as propriedades do produtor, nas últimas 24 horas, com o cliente da sessão", async () => {
+    consulta.limit.mockResolvedValue({
+      data: [{ property_id: propriedadeId, created_at: haMinutos(1) }],
+      error: null,
+    });
+    expect(await verificarLimiteDiagnostico(produtor, propriedadeId, agora)).toBe(
+      AVISO_INTERVALO_DIAGNOSTICO,
+    );
+    expect(consulta.from).toHaveBeenCalledWith("diagnostics");
+    expect(consulta.select).toHaveBeenCalledWith(expect.stringContaining("properties!inner(owner_id)"));
+    expect(consulta.eq).toHaveBeenCalledWith("properties.owner_id", produtor.id);
+    expect(consulta.gte).toHaveBeenCalledWith("created_at", haMinutos(24 * 60));
+    expect(consulta.order).toHaveBeenCalledWith("created_at", { ascending: false });
+    expect(consulta.limit).toHaveBeenCalledWith(LIMITE_DIAGNOSTICOS_24H);
+  });
+
+  it("libera quando o produtor ainda não tem diagnósticos recentes", async () => {
+    consulta.limit.mockResolvedValue({ data: [], error: null });
+    expect(await verificarLimiteDiagnostico(produtor, propriedadeId, agora)).toBeNull();
+  });
+
+  it("propaga falha do banco em vez de liberar sem conferir", async () => {
+    consulta.limit.mockResolvedValue({ data: null, error: new Error("Banco indisponível") });
+    await expect(verificarLimiteDiagnostico(produtor, propriedadeId, agora)).rejects.toThrow(
+      "Banco indisponível",
+    );
+  });
+
+  it("não aplica limite no modo demonstração, que não grava diagnósticos", async () => {
+    expect(await verificarLimiteDiagnostico({ ...produtor, modo: "demo" }, propriedadeId, agora)).toBeNull();
     expect(createClient).not.toHaveBeenCalled();
   });
 });

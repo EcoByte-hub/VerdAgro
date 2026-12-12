@@ -11,7 +11,14 @@ export const metadata: Metadata = {
 
 async function ComOrigem({ searchParams }: { searchParams: PageProps<"/pesquisa">["searchParams"] }) {
   const sp = await searchParams;
-  const ref = typeof sp.ref === "string" ? sp.ref.slice(0, 40) : null;
+  const ref =
+    typeof sp.ref === "string"
+      ? sp.ref
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[^a-z0-9_-]/g, "")
+          .slice(0, 40) || null
+      : null;
   return <Questionario origem={ref} />;
 }
 

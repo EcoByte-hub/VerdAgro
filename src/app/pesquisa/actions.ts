@@ -12,7 +12,12 @@ const anoAtual = new Date().getFullYear();
 const textoCurto = (max: number) => z.string().trim().max(max).optional().transform((v) => v || null);
 
 const esquema = z.object({
-  origem: textoCurto(40),
+  origem: z
+    .string()
+    .regex(/^[a-z0-9_-]{1,40}$/)
+    .optional()
+    .nullable()
+    .catch(null),
   perfil: z.enum(valores(PERFIS)),
   primeiro_nome: textoCurto(60),
   fazenda: textoCurto(120),

@@ -73,8 +73,8 @@ const cabecalhosDeSeguranca = [
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
-  // CSS embutido no HTML: tira a única requisição que bloqueava a renderização (LCP no celular).
-  experimental: { inlineCss: true },
+  // Sem inlineCss: com ele, ~97 KB de CSS vinham antes do <title> e dos metadados, e leitores que só
+  // olham o começo do HTML (crawlers e avaliadores) não encontravam title, description nem JSON-LD.
   partialPrefetching: true,
   poweredByHeader: false,
   async headers() {

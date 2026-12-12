@@ -69,7 +69,7 @@ npm run db:tipos        # regenera os tipos TypeScript a partir do schema
 | O quê | Variável | Observação |
 |---|---|---|
 | Endereço público (canonical, sitemap, Open Graph, llms.txt) | `NEXT_PUBLIC_SITE_URL` | Padrão: link do Railway |
-| Google Search Console | `GOOGLE_SITE_VERIFICATION` | Só o valor `content` da tag HTML; lida no build |
+| Google Search Console | `GOOGLE_SITE_VERIFICATION` | Opcional: o token da propriedade oficial já está no código; a variável só troca por outro |
 | Bing Webmaster Tools | `BING_SITE_VERIFICATION` | Só o valor `content` da meta `msvalidate.01` |
 | IndexNow (Bing e outros) | `INDEXNOW_KEY` | Servida em `/indexnow.txt`; depois do deploy, `npm run indexnow` |
 

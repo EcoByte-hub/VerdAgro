@@ -17,7 +17,11 @@ export type RespostaDiagnostico =
 const INTERVALO_DIAGNOSTICO_MS = 60 * 60 * 1000;
 /** Diagnósticos novos por produtor (somando as propriedades) na mesma janela. */
 const MAX_DIAGNOSTICOS_POR_PRODUTOR = 3;
-/** Propriedades com diagnóstico em andamento nesta instância: evita cliques repetidos em paralelo. */
+/**
+ * Produtores com diagnóstico em andamento nesta instância: um por vez, mesmo em propriedades
+ * diferentes, para que pedidos em paralelo não passem juntos pela contagem acima.
+ * Limite: vale por instância do servidor; a cota atômica no banco é o próximo passo.
+ */
 const emAndamento = new Set<string>();
 
 /** Gera (e salva) o Diagnóstico Inteligente de uma propriedade do produtor logado. */
@@ -40,10 +44,10 @@ export async function executarDiagnostico(propriedadeId: string): Promise<Respos
       return { ok: false, erro: "Limite de diagnósticos por hora atingido. Tente novamente mais tarde." };
     }
   }
-  if (emAndamento.has(propriedade.id)) {
-    return { ok: false, erro: "Já existe um diagnóstico em andamento para esta propriedade." };
+  if (emAndamento.has(sessao.id)) {
+    return { ok: false, erro: "Já existe um diagnóstico em andamento. Aguarde terminar." };
   }
-  emAndamento.add(propriedade.id);
+  emAndamento.add(sessao.id);
 
   try {
     const resultado = await gerarDiagnostico(propriedade);
@@ -62,6 +66,6 @@ export async function executarDiagnostico(propriedadeId: string): Promise<Respos
     console.error("[diagnóstico]", e);
     return { ok: false, erro: "Não foi possível gerar o diagnóstico agora. Tente novamente." };
   } finally {
-    emAndamento.delete(propriedade.id);
+    emAndamento.delete(sessao.id);
   }
 }

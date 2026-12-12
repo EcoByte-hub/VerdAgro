@@ -3,7 +3,7 @@
 > Plataforma de inteligência ambiental e comercialização de créditos de carbono no agronegócio.
 
 **Categoria:** Economia Verde · **Segmento:** AgTech + ClimateTech · **Modelo:** B2B2C
-**Contexto:** projeto do squad **EcoByte** para o **HackBrasil** · Landing page: [verdagro-lp.vercel.app](https://verdagro-lp.vercel.app)
+**Contexto:** projeto do squad **EcoByte** para o **HackBrasil** · A landing page é a página inicial (`/`) da plataforma, trazida de [EcoByte-hub/VerdAgroLP](https://github.com/EcoByte-hub/VerdAgroLP)
 
 O VerdAgro conecta **produtores rurais** a **empresas interessadas em créditos de carbono**. O produtor desenha a propriedade no mapa e recebe um **Diagnóstico Inteligente** (satélite + clima + IA). A empresa encontra projetos com origem rastreável e manifesta interesse.
 
@@ -71,10 +71,14 @@ Por que cada escolha: [docs/estudo-tecnico.md](docs/estudo-tecnico.md) e [docs/a
 ```
 src/
 ├── app/
+│   ├── page.tsx           # landing page (/)
+│   ├── styleguide/        # styleguide Terra Viva (/styleguide)
 │   ├── (auth)/            # entrar, cadastro e server actions de login
 │   ├── (app)/             # área logada: produtor, empresa, marketplace, admin
 │   └── inicio/            # redireciona para a área de cada papel
 ├── components/            # ui/, app/, mapa/, diagnostico/, projeto/, propriedade/
+│   ├── landing/           # seções, conteúdo e styleguide da landing
+│   └── reactbits/         # micro-interações React Bits (GSAP + Motion) da landing
 ├── lib/
 │   ├── auth/              # sessão, papéis e rotas protegidas
 │   ├── clima/             # NASA POWER
@@ -109,7 +113,7 @@ Para executar o roteiro no Chromium (desktop e celular): `npx playwright install
 - [Arquitetura e modelo de dados](docs/arquitetura.md)
 - [Roteiro da demonstração](docs/roteiro-demo.md)
 - [Como contribuir](CONTRIBUTING.md)
-- Styleguide **Terra Viva**: [repositório da landing page](https://github.com/EcoByte-hub/VerdAgroLP/blob/main/STYLEGUIDE.md)
+- Styleguide **Terra Viva**: rota `/styleguide` e [STYLEGUIDE.md no repositório da landing](https://github.com/EcoByte-hub/VerdAgroLP/blob/main/STYLEGUIDE.md)
 
 ---
 

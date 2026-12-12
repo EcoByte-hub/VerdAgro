@@ -6,8 +6,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Ignora arquivos estáticos e imagens
+  // Ignora arquivos estáticos, imagens e as páginas públicas que não usam sessão: a landing (/,
+  // por isso o ".+" no fim) e o /styleguide. Assim elas nunca esperam o Supabase responder.
   matcher: [
-    "/((?!_next/static|_next/image|icon.svg|apple-icon.png|maplibre-gl-worker.mjs|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)",
+    "/((?!_next/static|_next/image|icon.svg|apple-icon.png|maplibre-gl-worker.mjs|styleguide$|.*\\.(?:svg|png|jpg|jpeg|webp)$).+)",
   ],
 };

@@ -35,7 +35,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${manrope.variable} ${jetbrains.variable} h-full`}>
+    <html
+      lang="pt-BR"
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${manrope.variable} ${jetbrains.variable} h-full`}
+    >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

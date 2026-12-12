@@ -76,6 +76,8 @@ Os participantes enviam mensagens por Server Actions com validação Zod (texto 
 
 Segue a seção 7 do styleguide da landing ("o movimento revela dado, não decora"), sem as bibliotecas de animação de lá.
 
+A landing (`/`) e o `/styleguide` são a exceção: vieram do repositório EcoByte-hub/VerdAgroLP com os componentes React Bits originais (`components/reactbits/`, que usam GSAP e Motion), carregados só nessas rotas. As classes de estilo delas ficam no fim de `globals.css`; o que tem o mesmo nome na plataforma (`eyebrow`, `bg-grid`, `--radius-card`) só muda dentro de `.lp`, porque o Next mantém as páginas visitadas no DOM. Âncoras internas usam `<Link href="#secao">`: um `<a>` comum cria uma entrada de histórico que o roteador ignora, e o botão Voltar mostraria a página errada. O `proxy.ts` não roda nessas duas rotas: elas não usam sessão, e sem o Supabase no ar a renovação de uma sessão expirada fica tentando de novo por até ~30 s.
+
 - **Movimento.** Entradas usam `motion-safe:animate-brotar` (e barras de gráfico, `motion-safe:animate-crescer`), definidas em `globals.css` com a curva `--ease-brota`. Com `prefers-reduced-motion`, nada anima e o conteúdo já aparece no lugar.
 - **Quando animar.** `useAnimarAoMontar()` só devolve `true` quando o componente monta no navegador (resultado recém-gerado, navegação dentro do app). Num recarregamento, o que veio do servidor aparece parado, sem piscar.
 - **Números.** `<Contador valor casas sufixo />` (o CountUp da landing) conta quando aparece na tela, uma vez só. O leitor de tela recebe apenas o valor final, e a largura do número fica reservada para o card não "pular".

@@ -22,9 +22,12 @@ export function LogoMark({
 export function Logo({
   variant = "positive",
   className,
+  wordmarkClassName,
 }: {
   variant?: "positive" | "negative";
   className?: string;
+  /** Ajusta o nome "VerdAgro" (a landing usa um corpo maior). */
+  wordmarkClassName?: string;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
@@ -33,6 +36,7 @@ export function Logo({
         className={cn(
           "font-display text-[1.45rem] leading-none tracking-[-0.03em]",
           variant === "positive" ? "text-tinta" : "text-palha",
+          wordmarkClassName,
         )}
       >
         <span className="font-semibold">Verd</span>

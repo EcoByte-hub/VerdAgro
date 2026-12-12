@@ -85,6 +85,18 @@ describe("último diagnóstico salvo", () => {
     expect(salvo?.resultado.modelo).toBe("glm-5.4");
   });
 
+  it("lê diagnósticos salvos antes do rascunho do projeto", async () => {
+    const oportunidades = DIAGNOSTICO_DEMO.oportunidades.map(
+      ({ titulo, pratica, descricao, prioridade }) => ({ titulo, pratica, descricao, prioridade }),
+    );
+    consulta.maybeSingle.mockResolvedValue({
+      data: { ...registro, result: { ...registro.result, oportunidades } },
+      error: null,
+    });
+    const salvo = await obterUltimoDiagnostico(produtor, propriedadeId);
+    expect(salvo?.resultado.diagnostico.oportunidades).toEqual(oportunidades);
+  });
+
   it("busca somente o registro mais recente da propriedade do produtor", async () => {
     await obterUltimoDiagnostico(produtor, propriedadeId);
     expect(consulta.from).toHaveBeenCalledWith("diagnostics");

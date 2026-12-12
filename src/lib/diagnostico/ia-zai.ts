@@ -3,7 +3,7 @@ import "server-only";
 import { z } from "zod";
 import { DiagnosticoRecusadoError } from "./erros";
 import { SYSTEM_PROMPT } from "./prompt";
-import { diagnosticoSchema, type Diagnostico } from "./schema";
+import { diagnosticoSchema, type DiagnosticoGerado } from "./schema";
 
 /**
  * Diagnóstico pela Z.AI (GLM) na API de chat compatível com OpenAI.
@@ -187,7 +187,7 @@ const mesmo = (s: string) => s;
  * Ajustes para a tela, depois do schema (os campos de valor fixo não são tocados):
  * itens repetidos quebrariam as chaves das listas e não acrescentam nada.
  */
-function ajustarParaTela(d: Diagnostico): Diagnostico {
+function ajustarParaTela(d: DiagnosticoGerado): DiagnosticoGerado {
   return {
     resumo: frase(d.resumo),
     leituraIndicadores: unicos(
@@ -199,7 +199,15 @@ function ajustarParaTela(d: Diagnostico): Diagnostico {
       (x) => x.pratica,
     ),
     oportunidades: unicos(
-      d.oportunidades.map((x) => ({ ...x, titulo: curto(x.titulo), descricao: frase(x.descricao) })),
+      d.oportunidades.map((x) => ({
+        ...x,
+        titulo: curto(x.titulo),
+        descricao: frase(x.descricao),
+        rascunhoProjeto: {
+          descricao: frase(x.rascunhoProjeto.descricao),
+          objetivo: frase(x.rascunhoProjeto.objetivo),
+        },
+      })),
       (x) => x.titulo,
     ),
     pontosAComprovar: unicos(d.pontosAComprovar.map(curto), mesmo),
@@ -221,7 +229,7 @@ function extrairJson(conteudo: string): unknown {
   return JSON.parse(semCerca.slice(inicio, fim + 1));
 }
 
-type Interpretacao = { ok: true; diagnostico: Diagnostico } | { ok: false; erro: string };
+type Interpretacao = { ok: true; diagnostico: DiagnosticoGerado } | { ok: false; erro: string };
 
 export function interpretarResposta(conteudo: string): Interpretacao {
   let bruto: unknown;
@@ -242,7 +250,7 @@ export function interpretarResposta(conteudo: string): Interpretacao {
 export async function gerarDiagnosticoComZai(
   mensagem: string,
   opcoes: Opcoes,
-): Promise<{ diagnostico: Diagnostico; modelo: string }> {
+): Promise<{ diagnostico: DiagnosticoGerado; modelo: string }> {
   const mensagens: Mensagem[] = [
     { role: "system", content: SYSTEM_PROMPT_ZAI },
     { role: "user", content: mensagem },

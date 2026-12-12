@@ -30,6 +30,7 @@ Cada integração externa tem **reserva demonstrativa**: se a variável de ambie
 4. `calcularIndicadores` transforma os dados em números simples (NDVI médio, pico, seca, meses de solo exposto, chuva...).
 5. A IA recebe **apenas** dados informados + indicadores e devolve JSON validado pelo schema Zod. Com `ZAI_API_KEY`, o provedor é a Z.AI (GLM-5.4); senão, a Claude; sem nenhuma chave, o diagnóstico demonstrativo.
 6. O resultado é salvo em `diagnostics` com a origem de cada parte (`sources`).
+7. Cada oportunidade traz um `rascunhoProjeto` (descrição e objetivo), gerado na mesma chamada. Ao clicar em **Criar projeto**, a sugestão vai ao formulário pelo `sessionStorage` (`src/lib/projeto-sugerido.ts`), o que funciona também no modo demonstração, em que nada é salvo. A metodologia de referência vem de uma tabela fixa por prática. Área, datas, informações comerciais e "Publicar" ficam sempre com o produtor. A descrição aparece no marketplace, então o schema pede para não citar o nome da propriedade, e o formulário avisa se citar.
 
 ## Modelo de dados
 

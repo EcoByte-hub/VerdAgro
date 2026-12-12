@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useMemo, useState, useSyncExternalStore } from "react";
 import { criarProjetoAction } from "./actions";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/input";
+import { Tag } from "@/components/ui/tag";
 import { PRATICAS, ROTULO_PRATICA } from "@/lib/diagnostico/schema";
+import { citaNome, lerArmazenamento, lerSugestao } from "@/lib/projeto-sugerido";
 import { formatHectares } from "@/lib/utils";
+
+const semAssinatura = () => () => {};
 
 type PropriedadeResumo = {
   id: string;
@@ -28,9 +32,20 @@ export function FormularioNovoProjeto({ propriedades, inicial }: Props) {
   const [propriedadeId, setPropriedadeId] = useState(
     inicial.propriedadeId && propriedades.some((p) => p.id === inicial.propriedadeId)
       ? inicial.propriedadeId
-      : propriedades[0]?.id ?? "",
+      : (propriedades[0]?.id ?? ""),
   );
   const selecionada = propriedades.find((p) => p.id === propriedadeId);
+
+  // Sugestão guardada pelo botão "Criar projeto" do diagnóstico. No servidor e na
+  // hidratação vale null; no navegador, o que estiver no sessionStorage.
+  const bruto = useSyncExternalStore(semAssinatura, lerArmazenamento, () => null);
+  const sugestao = useMemo(() => lerSugestao(bruto, inicial), [bruto, inicial]);
+  // Os campos sugeridos remontam quando a sugestão chega depois da hidratação (recarregar a página).
+  const chaveSugestao = sugestao ? "sugerido" : "vazio";
+  const sugestaoCitaNome = citaNome(
+    sugestao?.descricao ?? null,
+    propriedades.find((p) => p.id === sugestao?.propriedadeId)?.nome,
+  );
 
   // O React limpa o formulário depois do envio; em caso de erro, o que foi
   // digitado volta como valor padrão para o produtor não perder o texto.
@@ -90,15 +105,33 @@ export function FormularioNovoProjeto({ propriedades, inicial }: Props) {
         />
       </div>
 
+      {sugestao && (
+        <div role="note" className="rounded-xl border border-areia bg-palha-50 px-3 py-2">
+          <Tag kind="neutro">Sugestão do diagnóstico</Tag>
+          <p className="mt-1.5 text-xs text-tinta-soft">
+            Descrição, objetivo e metodologia vieram do diagnóstico. Revise antes de criar: a descrição e a
+            metodologia aparecem para as empresas no marketplace.
+          </p>
+        </div>
+      )}
+
       <div>
         <Label htmlFor="projeto-descricao">Descrição</Label>
         <Textarea
+          key={`descricao-${chaveSugestao}`}
           id="projeto-descricao"
           name="descricao"
           maxLength={2000}
+          aria-describedby={sugestaoCitaNome ? "projeto-descricao-dica" : undefined}
           placeholder="O que será feito, em qual parte da propriedade e como."
-          defaultValue={valor("descricao")}
+          defaultValue={valor("descricao", sugestao?.descricao)}
         />
+        {sugestaoCitaNome && (
+          <p id="projeto-descricao-dica" className="mt-1 text-xs text-tinta-soft">
+            A descrição sugerida cita o nome da propriedade, que as empresas não veem no marketplace. Ajuste
+            antes de publicar.
+          </p>
+        )}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -132,23 +165,25 @@ export function FormularioNovoProjeto({ propriedades, inicial }: Props) {
       <div>
         <Label htmlFor="projeto-objetivo">Objetivo</Label>
         <Textarea
+          key={`objetivo-${chaveSugestao}`}
           id="projeto-objetivo"
           name="objetivo"
           maxLength={500}
           className="min-h-20"
           placeholder="Ex.: aumentar o carbono orgânico do solo e reduzir erosão."
-          defaultValue={valor("objetivo")}
+          defaultValue={valor("objetivo", sugestao?.objetivo)}
         />
       </div>
 
       <div>
         <Label htmlFor="projeto-metodologia">Metodologia de referência</Label>
         <Input
+          key={`metodologia-${chaveSugestao}`}
           id="projeto-metodologia"
           name="metodologia"
           maxLength={120}
           placeholder="Ex.: Verra VM0042"
-          defaultValue={valor("metodologia")}
+          defaultValue={valor("metodologia", sugestao?.metodologia)}
         />
       </div>
 

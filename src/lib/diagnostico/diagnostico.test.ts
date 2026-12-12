@@ -6,7 +6,7 @@ import { NDVI_DEMO } from "@/lib/demo/ndvi-demo";
 import { resumirClima } from "@/lib/clima/nasa-power";
 import { calcularIndicadores } from "./indicadores";
 import { montarMensagem, SYSTEM_PROMPT } from "./prompt";
-import { diagnosticoSchema } from "./schema";
+import { diagnosticoSalvoSchema, diagnosticoSchema } from "./schema";
 
 const clima = resumirClima(climaFixture, { ano: 2024, latitude: -17.9545, longitude: -50.9915 });
 
@@ -43,6 +43,30 @@ describe("guarda-corpos", () => {
 
   it("o diagnóstico demo respeita o schema", () => {
     expect(diagnosticoSchema.safeParse(DIAGNOSTICO_DEMO).success).toBe(true);
+  });
+
+  it("o rascunho do projeto é obrigatório na geração e orienta a não citar a propriedade", () => {
+    const [oportunidade] = DIAGNOSTICO_DEMO.oportunidades;
+    const { titulo, pratica, descricao, prioridade } = oportunidade;
+    const semRascunho = { titulo, pratica, descricao, prioridade };
+    const sem = { ...DIAGNOSTICO_DEMO, oportunidades: [semRascunho] };
+    expect(diagnosticoSchema.safeParse(sem).success).toBe(false);
+
+    const jsonSchema = JSON.stringify(diagnosticoSchema.toJSONSchema());
+    expect(jsonSchema).toContain("Sem o nome da propriedade ou do produtor");
+  });
+
+  it("diagnósticos salvos antes do rascunho do projeto continuam válidos na leitura", () => {
+    const antigo = {
+      ...DIAGNOSTICO_DEMO,
+      oportunidades: DIAGNOSTICO_DEMO.oportunidades.map(({ titulo, pratica, descricao, prioridade }) => ({
+        titulo,
+        pratica,
+        descricao,
+        prioridade,
+      })),
+    };
+    expect(diagnosticoSalvoSchema.safeParse(antigo).success).toBe(true);
   });
 });
 

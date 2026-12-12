@@ -9,7 +9,7 @@ import { DIAGNOSTICO_DEMO } from "@/lib/demo/diagnostico-demo";
 import { NDVI_DEMO } from "@/lib/demo/ndvi-demo";
 import type { ResultadoDiagnostico } from "@/lib/diagnostico/gerar";
 import { calcularIndicadores } from "@/lib/diagnostico/indicadores";
-import { diagnosticoSchema } from "@/lib/diagnostico/schema";
+import { diagnosticoSalvoSchema } from "@/lib/diagnostico/schema";
 import { centroide } from "@/lib/geo/poligono";
 import type { SerieNdvi } from "@/lib/satelite/copernicus";
 import { createClient } from "@/lib/supabase/server";
@@ -62,7 +62,7 @@ const registroSchema = z.object({
   created_at: z.iso.datetime({ offset: true }),
   ndvi: ndviSchema.nullable(),
   climate: climaSchema.nullable(),
-  result: diagnosticoSchema,
+  result: diagnosticoSalvoSchema,
   sources: z.object({
     ndvi: z.enum(["sentinel-2", "demo"]),
     clima: z.enum(["nasa-power", "demo"]),

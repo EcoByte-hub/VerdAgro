@@ -73,6 +73,8 @@ const cabecalhosDeSeguranca = [
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  // CSS embutido no HTML: tira a única requisição que bloqueava a renderização (LCP no celular).
+  experimental: { inlineCss: true },
   partialPrefetching: true,
   poweredByHeader: false,
   async headers() {

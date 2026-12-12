@@ -184,6 +184,29 @@ try {
       400,
   );
   expect(
+    "visitante não grava direto na tabela da pesquisa (só pela função com limite)",
+    (
+      await q(KEY, "pesquisa_respostas", {
+        method: "POST",
+        body: JSON.stringify({ perfil: "outro", consentimento: true, origem: "teste_rls" }),
+      })
+    ).status >= 400,
+  );
+  expect(
+    "visitante envia a pesquisa pela função pesquisa_enviar",
+    (
+      await q(KEY, "rpc/pesquisa_enviar", {
+        method: "POST",
+        body: JSON.stringify({ dados: { perfil: "outro", consentimento: true, origem: "teste_rls" } }),
+      })
+    ).status < 300,
+  );
+  expect(
+    "visitante não lê as respostas da pesquisa",
+    len(await q(KEY, "pesquisa_respostas?origem=eq.teste_rls&select=id")) <= 0,
+  );
+  await q(status.SERVICE_ROLE_KEY, "pesquisa_respostas?origem=eq.teste_rls", { method: "DELETE" });
+  expect(
     "dono não apaga diagnóstico (o limite de uso da IA conta o histórico)",
     (await q(prod, `diagnostics?property_id=eq.${propId}`, { method: "DELETE" })).status >= 400,
   );

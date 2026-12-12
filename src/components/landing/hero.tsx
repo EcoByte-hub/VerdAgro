@@ -50,7 +50,9 @@ export function Hero() {
             <strong className="rounded-md bg-mata-900 px-1.5 font-semibold text-broto">
               produtores rurais e cooperativas
             </strong>{" "}
-            a empresas compradoras, com IA, mapas e rastreabilidade de ponta a ponta.
+            a empresas compradoras, com IA, mapas e rastreabilidade de ponta a ponta. Para o pequeno produtor,
+            é o primeiro passo para transformar o manejo que ele já faz numa nova fonte de renda, sem pagar
+            para entrar.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">

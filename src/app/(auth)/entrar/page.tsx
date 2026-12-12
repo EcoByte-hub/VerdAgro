@@ -6,7 +6,7 @@ import { FormEntrar } from "@/components/auth/form-entrar";
 import { integrations } from "@/lib/env";
 
 export const metadata: Metadata = {
-  title: "Entrar",
+  title: "Entrar na plataforma de diagnóstico ambiental",
   description: "Acesse o VerdAgro como produtor rural, empresa compradora ou administrador.",
   alternates: { canonical: "/entrar" },
   openGraph: {

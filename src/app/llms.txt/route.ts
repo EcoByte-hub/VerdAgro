@@ -11,6 +11,8 @@ export function GET() {
 - [Início](${SITE.url}/): o que é, problema, solução, diagnóstico, rastreabilidade, modelo de negócio e perguntas frequentes
 - [Criar conta](${SITE.url}/cadastro): cadastro de produtor rural ou empresa compradora
 - [Entrar](${SITE.url}/entrar): acesso à plataforma
+- [Pesquisa com produtores](${SITE.url}/pesquisa): questionário de validação com produtores rurais e cooperativas
+- [Painel da pesquisa](${SITE.url}/pesquisa/painel): respostas agregadas e depoimentos aprovados, com autorização
 - [Código aberto](${SITE.repositorio}): repositório no GitHub
 
 ## Perguntas frequentes

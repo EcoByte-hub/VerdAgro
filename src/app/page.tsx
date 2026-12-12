@@ -1,38 +1,105 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
-import { buttonClasses } from "@/components/ui/button";
-import { Tag } from "@/components/ui/tag";
+import type { Metadata } from "next";
+import { LandingShell } from "@/components/landing/shell";
+import { Navbar } from "@/components/landing/navbar";
+import { Hero } from "@/components/landing/hero";
+import { CarbonCredit } from "@/components/landing/carbon-credit";
+import { Problem } from "@/components/landing/problem";
+import { Solution } from "@/components/landing/solution";
+import { Diagnostico } from "@/components/landing/diagnostico";
+import { Traceability } from "@/components/landing/traceability";
+import { Business } from "@/components/landing/business";
+import { CTA } from "@/components/landing/cta";
+import { Footer } from "@/components/landing/footer";
+import { FAQ } from "@/components/landing/faq";
+import { PERGUNTAS_FREQUENTES, SITE } from "@/lib/site";
 
+const TITULO = SITE.titulo;
+const DESCRICAO = SITE.descricao;
+
+/** Dados estruturados (schema.org): só fatos que a própria página mostra. */
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#organizacao`,
+      name: SITE.nome,
+      description: SITE.descricao,
+      founder: { "@type": "Organization", name: `Equipe ${SITE.equipe}` },
+      url: SITE.url,
+      logo: `${SITE.url}/icon.svg`,
+      sameAs: [SITE.repositorio],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#site`,
+      name: SITE.nome,
+      url: SITE.url,
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE.url}/#organizacao` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: SITE.nome,
+      url: SITE.url,
+      description: SITE.descricao,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE.url}/#organizacao` },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: PERGUNTAS_FREQUENTES.map((f) => ({
+        "@type": "Question",
+        name: f.pergunta,
+        acceptedAnswer: { "@type": "Answer", text: f.resposta },
+      })),
+    },
+  ],
+};
+
+export const metadata: Metadata = {
+  title: { absolute: TITULO },
+  description: DESCRICAO,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "VerdAgro",
+    url: "/",
+    title: TITULO,
+    description: DESCRICAO,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITULO,
+    description: DESCRICAO,
+  },
+};
+
+/** Landing page (vinda de EcoByte-hub/VerdAgroLP): apresenta o projeto e leva para a plataforma. */
 export default function Home() {
   return (
-    <main className="relative flex flex-1 flex-col overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 bg-grid text-mata-900 opacity-[0.04]"
-        aria-hidden
+    <LandingShell>
+      <script
+        type="application/ld+json"
+        // JSON gerado no servidor a partir de constantes; "<" escapado para não fechar a tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
       />
-      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col px-6 py-10">
-        <Logo />
-        <div className="flex flex-1 flex-col justify-center py-16">
-          <p className="eyebrow text-musgo">Plataforma · MVP</p>
-          <h1 className="mt-5 max-w-3xl font-display-soft text-5xl leading-[1.02] text-mata-900 sm:text-7xl">
-            Do campo ao <em className="font-light text-musgo">crédito de carbono.</em>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-tinta-soft">
-            Inteligência ambiental e marketplace que conecta produtores rurais a empresas compradoras.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/entrar" className={buttonClasses({ size: "lg" })}>
-              Entrar na plataforma <ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="mt-12 flex flex-wrap gap-2">
-            <Tag kind="estimativa">Estimativa</Tag>
-            <Tag kind="verificacao">Em verificação</Tag>
-            <Tag kind="certificado">Certificado</Tag>
-          </div>
-        </div>
-      </div>
-    </main>
+      <Navbar />
+      <main>
+        <Hero />
+        <CarbonCredit />
+        <Problem />
+        <Solution />
+        <Diagnostico />
+        <Traceability />
+        <Business />
+        <FAQ />
+        <CTA />
+      </main>
+      <Footer />
+    </LandingShell>
   );
 }

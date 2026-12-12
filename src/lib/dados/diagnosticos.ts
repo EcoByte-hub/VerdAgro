@@ -9,7 +9,7 @@ import { DIAGNOSTICO_DEMO } from "@/lib/demo/diagnostico-demo";
 import { NDVI_DEMO } from "@/lib/demo/ndvi-demo";
 import type { ResultadoDiagnostico } from "@/lib/diagnostico/gerar";
 import { calcularIndicadores } from "@/lib/diagnostico/indicadores";
-import { diagnosticoSchema } from "@/lib/diagnostico/schema";
+import { diagnosticoSalvoSchema } from "@/lib/diagnostico/schema";
 import { centroide } from "@/lib/geo/poligono";
 import type { SerieNdvi } from "@/lib/satelite/copernicus";
 import { createClient } from "@/lib/supabase/server";
@@ -62,14 +62,27 @@ const registroSchema = z.object({
   created_at: z.iso.datetime({ offset: true }),
   ndvi: ndviSchema.nullable(),
   climate: climaSchema.nullable(),
-  result: diagnosticoSchema,
+  result: diagnosticoSalvoSchema,
   sources: z.object({
     ndvi: z.enum(["sentinel-2", "demo"]),
     clima: z.enum(["nasa-power", "demo"]),
-    ia: z.enum(["claude", "demo"]),
+    ia: z.enum(["zai", "claude", "demo"]),
   }),
   model: z.string().nullable(),
 });
+
+/** Quantos diagnósticos o produtor gerou, em todas as propriedades, desde `desde` (ISO). */
+export async function contarDiagnosticosDesde(sessao: Sessao, desde: string): Promise<number> {
+  if (sessao.modo === "demo") return 0;
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("diagnostics")
+    .select("id, properties!inner(owner_id)", { count: "exact", head: true })
+    .eq("properties.owner_id", sessao.id)
+    .gte("created_at", desde);
+  if (error) throw error;
+  return count ?? 0;
+}
 
 /** Lê o snapshot salvo. Não chama as integrações que geram o diagnóstico. */
 export async function obterUltimoDiagnostico(

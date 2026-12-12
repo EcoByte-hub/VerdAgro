@@ -1,6 +1,6 @@
 # 🌱 VerdAgro: visão do produto
 
-> Plataforma de inteligência ambiental e comercialização de créditos de carbono no agronegócio.
+> O VerdAgro é uma plataforma de inteligência ambiental e vitrine de projetos de carbono que conecta produtores rurais e cooperativas a empresas compradoras. Não emite, não compra e não vende créditos.
 
 **Categoria:** Economia Verde · **Segmento:** AgTech + ClimateTech · **Modelo:** B2B2C
 **Contexto:** Projeto desenvolvido pelo squad **EcoByte** para o **HackBrasil**
@@ -45,7 +45,7 @@ Uma plataforma digital com dois ambientes:
 - Diagnóstico ambiental inicial com apoio de IA
 - Identificação de práticas sustentáveis e oportunidades
 - Cadastro de projetos, documentos e evidências
-- Publicação no marketplace e recebimento de propostas
+- Publicação na vitrine e recebimento de propostas
 
 ### 🏢 Empresa compradora
 - Busca e filtragem de projetos (localização, cultura, tipo de projeto)
@@ -60,7 +60,7 @@ Uma plataforma digital com dois ambientes:
 1. **Cadastro e mapeamento de propriedades**
 2. **Inteligência ambiental:** diagnóstico, análise de cobertura vegetal e recomendações de manejo
 3. **Gestão de projetos de carbono**
-4. **Marketplace:** página pública de cada projeto
+4. **Vitrine:** página de cada projeto para empresas cadastradas
 5. **Negociação comercial:** contato, propostas e histórico
 6. **Rastreabilidade:** linha do tempo de cada projeto
 
@@ -79,7 +79,7 @@ Cadastro → Análise inicial → Desenvolvimento → Validação → Monitorame
 - **Projetos coletivos:** produtores agrupados para dividir custos técnicos
 - **IA aplicada ao agro:** recomendações compreensíveis para o produtor
 - **Monitoramento geográfico:** mapas e indicadores ambientais
-- **Marketplace integrado:** conexão direta entre as duas pontas
+- **Vitrine integrada:** conexão direta entre as duas pontas
 - **Atuação antes da certificação:** ajuda a estruturar projetos, não apenas a vender créditos já existentes
 
 ---
@@ -91,7 +91,7 @@ Demonstrar a jornada completa, do cadastro da propriedade até a manifestação 
 1. Produtor cadastra uma propriedade de demonstração
 2. Sistema exibe o mapa e o **Diagnóstico Inteligente da Propriedade**
 3. Produtor cadastra um projeto e anexa evidências
-4. Projeto aparece no marketplace
+4. Projeto aparece na vitrine
 5. Empresa pesquisa e visualiza o projeto
 6. Empresa envia manifestação de interesse
 7. Produtor recebe a solicitação no dashboard
@@ -119,7 +119,7 @@ Definida no [estudo técnico](estudo-tecnico.md).
 
 ## 🚀 Visão
 
-Tornar-se uma infraestrutura digital de referência para a gestão e comercialização de projetos ambientais no agronegócio brasileiro.
+Tornar-se uma infraestrutura digital de referência para organizar projetos ambientais no agronegócio brasileiro e conectá-los a empresas compradoras, sem comprar nem vender créditos.
 
 ---
 

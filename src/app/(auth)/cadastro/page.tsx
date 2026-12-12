@@ -4,7 +4,19 @@ import { AcessoDemo } from "@/components/auth/acesso-demo";
 import { FormCadastro } from "@/components/auth/form-cadastro";
 import { integrations } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Criar conta" };
+export const metadata: Metadata = {
+  title: "Criar conta",
+  description:
+    "Crie sua conta grátis no VerdAgro: produtor rural cadastra a propriedade e recebe o diagnóstico; empresa compradora acompanha projetos de carbono com origem rastreável.",
+  alternates: { canonical: "/cadastro" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "VerdAgro",
+    url: "/cadastro",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function CadastroPage() {
   return (

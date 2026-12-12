@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
 import type { DiagnosticoSalvo } from "@/lib/dados/diagnosticos";
 import { AVISO_PRELIMINAR, ROTULO_PRATICA } from "@/lib/diagnostico/schema";
+import { guardarSugestao, sugestaoDaOportunidade } from "@/lib/projeto-sugerido";
 import { cn } from "@/lib/utils";
 import { GraficoNdvi } from "./grafico-ndvi";
 
@@ -35,6 +36,12 @@ const FONTES = [
   { icone: CloudSun, rotulo: "Clima NASA POWER" },
   { icone: Sparkles, rotulo: "Interpretação com IA" },
 ];
+
+const ROTULO_IA: Record<DiagnosticoSalvo["resultado"]["origem"]["ia"], string> = {
+  zai: "GLM · Z.AI",
+  claude: "Claude",
+  demo: "demo",
+};
 
 export function PainelDiagnostico({
   propriedadeId,
@@ -277,8 +284,7 @@ function Resultado({ r, propriedadeId }: { r: DiagnosticoSalvo["resultado"]; pro
         </Tag>
         <Tag kind="demo" className="whitespace-normal text-palha/70">
           Satélite: {r.origem.ndvi === "sentinel-2" ? "Sentinel-2" : "demo"} · Clima:{" "}
-          {r.origem.clima === "nasa-power" ? "NASA POWER" : "demo"} · IA:{" "}
-          {r.origem.ia === "claude" ? "Claude" : "demo"}
+          {r.origem.clima === "nasa-power" ? "NASA POWER" : "demo"} · IA: {ROTULO_IA[r.origem.ia]}
         </Tag>
       </Surge>
 
@@ -333,6 +339,8 @@ function Resultado({ r, propriedadeId }: { r: DiagnosticoSalvo["resultado"]; pro
               acao={{
                 href: `/produtor/projetos/nova?propriedade=${propriedadeId}&pratica=${o.pratica}&titulo=${encodeURIComponent(o.titulo)}`,
                 rotulo: `Criar projeto: ${ROTULO_PRATICA[o.pratica]}`,
+                // Leva descrição, objetivo e metodologia sugeridos ao formulário (sem passar pela URL)
+                aoClicar: () => guardarSugestao(sugestaoDaOportunidade(propriedadeId, o)),
               }}
             />
           ))}
@@ -408,7 +416,7 @@ function Item({
   titulo: string;
   texto?: string;
   /** chamada para ação ligada ao item (ex.: criar projeto a partir da oportunidade) */
-  acao?: { href: string; rotulo: string };
+  acao?: { href: string; rotulo: string; aoClicar?: () => void };
 }) {
   return (
     <li className="flex gap-3 text-sm">
@@ -430,6 +438,7 @@ function Item({
         {acao && (
           <Link
             href={acao.href}
+            onClick={acao.aoClicar}
             className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-broto underline-offset-4 hover:underline"
           >
             <Plus size={12} className="shrink-0" aria-hidden /> {acao.rotulo}

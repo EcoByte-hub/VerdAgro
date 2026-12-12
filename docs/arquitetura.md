@@ -3,7 +3,7 @@
 ## Visão geral
 
 ```
-Navegador ──► Vercel (Next.js 16)
+Navegador ──► Railway (Next.js 16)
                ├─ proxy.ts ............ renova sessão Supabase e protege rotas
                ├─ Server Components ... páginas (lêem dados via lib/dados)
                ├─ Server Actions ...... login, cadastro, propriedade, diagnóstico, interesse
@@ -11,7 +11,8 @@ Navegador ──► Vercel (Next.js 16)
                     ├─ lib/satelite/copernicus.ts ──► Copernicus Statistical API (NDVI Sentinel-2)
                     ├─ lib/clima/nasa-power.ts ─────► NASA POWER (clima)
                     ├─ indicadores.ts (cálculo determinístico)
-                    └─ ia.ts ───────────────────────► Claude API (saída estruturada)
+                    ├─ ia-zai.ts ───────────────────► Z.AI / GLM-5.4 (JSON mode + Zod), preferida
+                    └─ ia.ts ───────────────────────► Claude API (saída estruturada), alternativa
                │
                ▼  @supabase/ssr (cookies)
             Supabase: Postgres + PostGIS · Auth · Storage · RLS · Realtime
@@ -27,8 +28,9 @@ Cada integração externa tem **reserva demonstrativa**: se a variável de ambie
 2. A server action `executarDiagnostico` confere o papel e carrega a propriedade (RLS).
 3. `gerarDiagnostico` busca, em paralelo, a série mensal de NDVI do polígono e o clima do centróide.
 4. `calcularIndicadores` transforma os dados em números simples (NDVI médio, pico, seca, meses de solo exposto, chuva...).
-5. A IA recebe **apenas** dados informados + indicadores e devolve JSON validado pelo schema Zod.
+5. A IA recebe **apenas** dados informados + indicadores e devolve JSON validado pelo schema Zod. Com `ZAI_API_KEY`, o provedor é a Z.AI (GLM-5.4); senão, a Claude; sem nenhuma chave, o diagnóstico demonstrativo.
 6. O resultado é salvo em `diagnostics` com a origem de cada parte (`sources`).
+7. Cada oportunidade traz um `rascunhoProjeto` (descrição e objetivo), gerado na mesma chamada. Ao clicar em **Criar projeto**, a sugestão vai ao formulário pelo `sessionStorage` (`src/lib/projeto-sugerido.ts`), o que funciona também no modo demonstração, em que nada é salvo. A metodologia de referência vem de uma tabela fixa por prática. Área, datas, informações comerciais e "Publicar" ficam sempre com o produtor. A descrição aparece no marketplace, então o schema pede para não citar o nome da propriedade, e o formulário avisa se citar.
 
 ## Modelo de dados
 
@@ -75,6 +77,8 @@ Os participantes enviam mensagens por Server Actions com validação Zod (texto 
 ## Interface: movimento, estados e acessibilidade
 
 Segue a seção 7 do styleguide da landing ("o movimento revela dado, não decora"), sem as bibliotecas de animação de lá.
+
+A landing (`/`) e o `/styleguide` são a exceção: vieram do repositório EcoByte-hub/VerdAgroLP com os componentes React Bits originais (`components/reactbits/`, que usam GSAP e Motion), carregados só nessas rotas. As classes de estilo delas ficam no fim de `globals.css`; o que tem o mesmo nome na plataforma (`eyebrow`, `bg-grid`, `--radius-card`) só muda dentro de `.lp`, porque o Next mantém as páginas visitadas no DOM. Âncoras internas usam `<Link href="#secao">`: um `<a>` comum cria uma entrada de histórico que o roteador ignora, e o botão Voltar mostraria a página errada. O `proxy.ts` não roda nessas duas rotas: elas não usam sessão, e sem o Supabase no ar a renovação de uma sessão expirada fica tentando de novo por até ~30 s.
 
 - **Movimento.** Entradas usam `motion-safe:animate-brotar` (e barras de gráfico, `motion-safe:animate-crescer`), definidas em `globals.css` com a curva `--ease-brota`. Com `prefers-reduced-motion`, nada anima e o conteúdo já aparece no lugar.
 - **Quando animar.** `useAnimarAoMontar()` só devolve `true` quando o componente monta no navegador (resultado recém-gerado, navegação dentro do app). Num recarregamento, o que veio do servidor aparece parado, sem piscar.

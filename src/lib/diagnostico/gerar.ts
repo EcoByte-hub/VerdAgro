@@ -8,6 +8,7 @@ import { env, integrations } from "@/lib/env";
 import { centroide, type PoligonoGeoJSON } from "@/lib/geo/poligono";
 import { buscarNdvi, type SerieNdvi } from "@/lib/satelite/copernicus";
 import { gerarDiagnosticoComIA } from "./ia";
+import { gerarDiagnosticoComZai } from "./ia-zai";
 import { calcularIndicadores, type Indicadores } from "./indicadores";
 import { montarMensagem, type DadosPropriedade } from "./prompt";
 import type { Diagnostico } from "./schema";
@@ -15,7 +16,7 @@ import type { Diagnostico } from "./schema";
 export type OrigemDados = {
   ndvi: "sentinel-2" | "demo";
   clima: "nasa-power" | "demo";
-  ia: "claude" | "demo";
+  ia: "zai" | "claude" | "demo";
 };
 
 export type ResultadoDiagnostico = {
@@ -61,17 +62,22 @@ export async function gerarDiagnostico(
   let modelo: string | null = null;
   let origemIa: OrigemDados["ia"] = "demo";
 
-  if (integrations.ia) {
+  const provedor = integrations.provedorIa;
+  if (provedor) {
+    const mensagem = montarMensagem(propriedade, indicadores, ndvi.fonte);
     try {
-      const r = await gerarDiagnosticoComIA(montarMensagem(propriedade, indicadores, ndvi.fonte), {
-        apiKey: env.anthropicApiKey!,
-        model: env.anthropicModel,
-      });
+      const r =
+        provedor === "zai"
+          ? await gerarDiagnosticoComZai(mensagem, { apiKey: env.zaiApiKey!, model: env.zaiModel })
+          : await gerarDiagnosticoComIA(mensagem, {
+              apiKey: env.anthropicApiKey!,
+              model: env.anthropicModel,
+            });
       diagnostico = r.diagnostico;
       modelo = r.modelo;
-      origemIa = "claude";
+      origemIa = provedor;
     } catch (e) {
-      falhas.push(`IA: ${(e as Error).message}`);
+      falhas.push(`IA (${provedor}): ${(e as Error).message}`);
     }
   }
 

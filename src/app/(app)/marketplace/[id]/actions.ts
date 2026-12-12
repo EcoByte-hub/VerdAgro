@@ -28,7 +28,11 @@ export async function manifestarInteresse(_: EstadoInteresse, formData: FormData
       volumeProposto: volume,
     });
   } catch (e) {
-    return { erro: (e as Error).message || "Não foi possível enviar." };
+    // Só a mensagem escrita para o usuário passa; erro do banco vai para o log.
+    if (e instanceof Error && e.message === "Você já manifestou interesse neste projeto.")
+      return { erro: e.message };
+    console.error("[interesse]", e);
+    return { erro: "Não foi possível enviar agora. Tente novamente." };
   }
   revalidatePath(`/marketplace/${dados.data.projetoId}`);
   return {

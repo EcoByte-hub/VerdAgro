@@ -8,6 +8,7 @@ import { Solution } from "@/components/landing/solution";
 import { Diagnostico } from "@/components/landing/diagnostico";
 import { Traceability } from "@/components/landing/traceability";
 import { Business } from "@/components/landing/business";
+import { Validacao } from "@/components/landing/validacao";
 import { CTA } from "@/components/landing/cta";
 import { Footer } from "@/components/landing/footer";
 import { FAQ } from "@/components/landing/faq";
@@ -96,6 +97,7 @@ export default function Home() {
         <Diagnostico />
         <Traceability />
         <Business />
+        <Validacao />
         <FAQ />
         <CTA />
       </main>

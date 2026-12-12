@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 import { Logo } from "@/components/brand/logo";
-import { env, integrations } from "@/lib/env";
+import { buscarEstatisticas } from "@/lib/pesquisa/estatisticas";
+import { descreverAutor } from "@/lib/pesquisa/prova-social";
 import { AREAS, CARBONO, GASTOS, PAGARIA, PERFIS, SIM_TALVEZ_NAO, rotulo } from "@/lib/pesquisa/opcoes";
 
 export const metadata: Metadata = {
@@ -13,47 +13,6 @@ export const metadata: Metadata = {
 };
 
 type Contagem = Record<string, number>;
-type Estatisticas = {
-  total: number;
-  ultima: string | null;
-  cidades: number;
-  perfil: Contagem;
-  uf: Contagem;
-  culturas: Contagem;
-  area_faixa: Contagem;
-  praticas: Contagem;
-  carbono_antes: Contagem;
-  gasto_consultoria: Contagem;
-  cooperativa: Contagem;
-  apresentaria: Contagem;
-  usaria: Contagem;
-  pagaria: Contagem;
-  origem: Contagem;
-  contas_produtor: number;
-  propriedades: number;
-  citacoes_pendentes?: number;
-  citacoes: {
-    nome: string;
-    cidade: string | null;
-    uf: string | null;
-    area: string | null;
-    culturas: string[];
-    comentario: string | null;
-  }[];
-};
-
-async function buscar(): Promise<Estatisticas | null> {
-  if (!integrations.supabase) return null;
-  const supabase = createClient(env.supabaseUrl!, env.supabasePublishableKey!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { data, error } = await supabase.rpc("pesquisa_estatisticas");
-  if (error) {
-    console.error("[pesquisa] falha no painel", error.code);
-    return null;
-  }
-  return data as Estatisticas;
-}
 
 function Numero({ valor, rotulo: r, detalhe }: { valor: number | string; rotulo: string; detalhe?: string }) {
   return (
@@ -109,7 +68,7 @@ function Barras({
 
 async function Conteudo() {
   await connection();
-  const e = await buscar();
+  const e = await buscarEstatisticas();
   if (!e) return <p className="mt-10 text-tinta-soft">Painel indisponível no momento.</p>;
 
   const t = e.total;
@@ -173,13 +132,7 @@ async function Conteudo() {
             {e.citacoes.map((c, i) => (
               <li key={i} className="border-t border-palha/10 pt-4 first:border-0 first:pt-0">
                 {c.comentario && <p className="font-display-soft text-xl">“{c.comentario}”</p>}
-                <p className="mt-2 text-sm text-palha/70">
-                  {c.nome}
-                  {c.cidade ? `, ${c.cidade}` : ""}
-                  {c.uf ? `/${c.uf}` : ""}
-                  {c.area ? ` · ${rotulo(AREAS, c.area)}` : ""}
-                  {c.culturas?.length ? ` · ${c.culturas.join(", ")}` : ""}
-                </p>
+                <p className="mt-2 text-sm text-palha/70">{descreverAutor(c)}</p>
               </li>
             ))}
           </ul>

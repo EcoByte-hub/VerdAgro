@@ -32,7 +32,14 @@ type Estatisticas = {
   contas_produtor: number;
   propriedades: number;
   citacoes_pendentes?: number;
-  citacoes: { nome: string; cidade: string | null; uf: string | null; area: string | null; culturas: string[]; comentario: string | null }[];
+  citacoes: {
+    nome: string;
+    cidade: string | null;
+    uf: string | null;
+    area: string | null;
+    culturas: string[];
+    comentario: string | null;
+  }[];
 };
 
 async function buscar(): Promise<Estatisticas | null> {
@@ -119,15 +126,33 @@ async function Conteudo() {
           rotulo="Usariam a ferramenta"
           detalhe={`${usariaSim} de ${t} disseram sim`}
         />
-        <Numero valor={coopSim} rotulo="Ligados a cooperativa" detalhe={`${apresentaSim} topam nos apresentar`} />
-        <Numero valor={e.contas_produtor} rotulo="Contas de produtor" detalhe={`${e.propriedades} áreas mapeadas`} />
+        <Numero
+          valor={coopSim}
+          rotulo="Ligados a cooperativa"
+          detalhe={`${apresentaSim} topam nos apresentar`}
+        />
+        <Numero
+          valor={e.contas_produtor}
+          rotulo="Contas de produtor no app"
+          detalhe={`${e.propriedades} áreas mapeadas, incluindo contas de demonstração e de teste`}
+        />
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <Barras titulo="Usaria a ferramenta?" dados={e.usaria} nomes={SIM_TALVEZ_NAO} total={t} />
         <Barras titulo="Quanto pagaria" dados={e.pagaria} nomes={PAGARIA} total={t} />
-        <Barras titulo="Experiência com crédito de carbono" dados={e.carbono_antes} nomes={CARBONO} total={t} />
-        <Barras titulo="Já gastou com consultoria ou certificação" dados={e.gasto_consultoria} nomes={GASTOS} total={t} />
+        <Barras
+          titulo="Experiência com crédito de carbono"
+          dados={e.carbono_antes}
+          nomes={CARBONO}
+          total={t}
+        />
+        <Barras
+          titulo="Já gastou com consultoria ou certificação"
+          dados={e.gasto_consultoria}
+          nomes={GASTOS}
+          total={t}
+        />
         <Barras titulo="Práticas de manejo adotadas" dados={e.praticas} total={t} />
         <Barras titulo="Culturas e criações" dados={e.culturas} total={t} />
         <Barras titulo="Tamanho da área" dados={e.area_faixa} nomes={AREAS} total={t} />
@@ -163,7 +188,9 @@ async function Conteudo() {
 
       <p className="mt-6 text-xs text-tinta-soft">
         Dados coletados pela pesquisa pública do VerdAgro.{" "}
-        {e.ultima ? `Última resposta: ${new Date(e.ultima).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}.` : ""}{" "}
+        {e.ultima
+          ? `Última resposta: ${new Date(e.ultima).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" })}.`
+          : ""}{" "}
         Os números são das respostas recebidas, sem amostragem estatística.
       </p>
     </>
@@ -176,11 +203,14 @@ export default function PainelPesquisa() {
       <div className="mx-auto w-full max-w-5xl flex-1 px-5 py-6">
         <div className="flex items-center justify-between gap-4">
           <Logo />
-          <Link href="/pesquisa" className="text-sm font-semibold text-musgo underline-offset-4 hover:underline">
+          <Link
+            href="/pesquisa"
+            className="text-sm font-semibold text-musgo underline-offset-4 hover:underline"
+          >
             Responder a pesquisa
           </Link>
         </div>
-        <p className="eyebrow mt-8 text-musgo">Validação com produtores</p>
+        <p className="mt-8 eyebrow text-musgo">Validação com produtores</p>
         <h1 className="mt-3 font-display-soft text-4xl text-mata-900 sm:text-5xl">Painel da pesquisa</h1>
         <Suspense fallback={<p className="mt-10 text-tinta-soft">Carregando…</p>}>
           <Conteudo />

@@ -48,7 +48,7 @@ Outros comandos do banco:
 
 ```bash
 npm run db:reset        # recria o banco do zero (migrations + seed)
-npm run db:verificar    # confere 76 regras de segurança (RLS) com os usuários do seed (roda com qualquer dado no banco)
+npm run db:verificar    # confere 79 regras de segurança (RLS) com os usuários do seed (roda com qualquer dado no banco)
 npm run db:tipos        # regenera os tipos TypeScript a partir do schema
 ```
 
@@ -77,7 +77,7 @@ Rotas públicas para buscadores e assistentes: `/robots.txt`, `/sitemap.xml`, `/
 
 ### Segurança
 
-Cabeçalhos em todas as respostas (HSTS, nosniff, Referrer-Policy e Permissions-Policy) e, em produção, uma Content-Security-Policy que só libera o próprio site, as imagens de satélite, a busca de endereço e o Supabase (testada com mapa, desenho, busca, upload e tempo real). O app pode ser exibido em iframe de sites HTTPS; lá a sessão não se mantém e o login sugere abrir uma aba própria. Retorno pós-login só para caminhos internos, mensagens de erro genéricas, limite de diagnóstico (1 a cada 2 minutos por propriedade e 70 por produtor em 24 horas, conferido antes de chamar as APIs) e permissões por coluna no banco: estágio do projeto e crédito emitido só mudam pela função `avancar_estagio`. Detalhes em `supabase/migrations/20261212140000_grants_por_coluna.sql`.
+Cabeçalhos em todas as respostas (HSTS, nosniff, Referrer-Policy e Permissions-Policy) e, em produção, uma Content-Security-Policy que só libera o próprio site, as imagens de satélite, a busca de endereço e o Supabase (testada com mapa, desenho, busca, upload e tempo real). O app pode ser exibido em iframe de sites HTTPS; lá a sessão não se mantém e o login sugere abrir uma aba própria. Retorno pós-login só para caminhos internos, mensagens de erro genéricas, limite de diagnóstico (1 a cada 2 minutos por propriedade e 70 por produtor em 24 horas, conferido antes de chamar as APIs) e permissões por coluna no banco: estágio do projeto e crédito emitido só mudam pela função `avancar_estagio`. Detalhes em `supabase/migrations/20261212140000_grants_por_coluna.sql`. A pesquisa pública (`/pesquisa`) só grava pela função `pesquisa_enviar`, com limite de 20 envios por IP e de 200 respostas a cada 10 minutos no banco; depoimentos só aparecem no painel (`/pesquisa/painel`) depois de aprovados pela equipe.
 
 ## 🧰 Stack
 

@@ -1,6 +1,7 @@
 "use server";
 
 import { createClient } from "@supabase/supabase-js";
+import { headers } from "next/headers";
 import { z } from "zod";
 import { env, integrations } from "@/lib/env";
 import { AREAS, CARBONO, CULTURAS, GASTOS, PAGARIA, PERFIS, PRATICAS, UFS } from "@/lib/pesquisa/opcoes";
@@ -9,7 +10,13 @@ const valores = <T extends readonly { valor: string }[]>(l: T) =>
   l.map((o) => o.valor) as [T[number]["valor"], ...T[number]["valor"][]];
 
 const anoAtual = new Date().getFullYear();
-const textoCurto = (max: number) => z.string().trim().max(max).optional().transform((v) => v || null);
+const textoCurto = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .transform((v) => v || null);
 
 const esquema = z.object({
   origem: z
@@ -52,17 +59,41 @@ const esquema = z.object({
 
 export type RespostaPesquisa = z.input<typeof esquema>;
 
-export async function enviarPesquisa(dados: RespostaPesquisa): Promise<{ ok: true } | { ok: false; erro: string }> {
+/** Envios por IP nesta instância do servidor; o banco ainda limita o volume total. */
+const LIMITE_POR_IP = 5;
+const JANELA_MS = 10 * 60 * 1000;
+const enviosPorIp = new Map<string, number[]>();
+
+function excedeuLimite(ip: string): boolean {
+  const agora = Date.now();
+  const recentes = (enviosPorIp.get(ip) ?? []).filter((t) => agora - t < JANELA_MS);
+  if (recentes.length >= LIMITE_POR_IP) {
+    enviosPorIp.set(ip, recentes);
+    return true;
+  }
+  recentes.push(agora);
+  enviosPorIp.set(ip, recentes);
+  return false;
+}
+
+export async function enviarPesquisa(
+  dados: RespostaPesquisa,
+): Promise<{ ok: true } | { ok: false; erro: string }> {
   const parsed = esquema.safeParse(dados);
   if (!parsed.success) return { ok: false, erro: "Confira as respostas e tente de novo." };
   if (!integrations.supabase) return { ok: false, erro: "Pesquisa indisponível no momento." };
+
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "desconhecido";
+  if (excedeuLimite(ip))
+    return { ok: false, erro: "Muitos envios seguidos. Tente de novo em alguns minutos." };
 
   const linha = { ...parsed.data };
   delete linha.site;
   const supabase = createClient(env.supabaseUrl!, env.supabasePublishableKey!, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const { error } = await supabase.from("pesquisa_respostas").insert(linha);
+  const { error } = await supabase.rpc("pesquisa_enviar", { dados: linha });
   if (error) {
     console.error("[pesquisa] falha ao gravar", error.code);
     return { ok: false, erro: "Não foi possível salvar agora. Tente de novo em instantes." };

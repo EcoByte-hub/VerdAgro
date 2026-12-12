@@ -5,7 +5,7 @@ import { FormCadastro } from "@/components/auth/form-cadastro";
 import { integrations } from "@/lib/env";
 
 export const metadata: Metadata = {
-  title: "Criar conta",
+  title: "Criar conta grátis de produtor ou empresa",
   description:
     "Crie sua conta grátis no VerdAgro: produtor rural cadastra a propriedade e recebe o diagnóstico; empresa compradora acompanha projetos de carbono com origem rastreável.",
   alternates: { canonical: "/cadastro" },

@@ -16,6 +16,9 @@ export async function atualizarSessao(request: NextRequest) {
     return NextResponse.next({ request });
   }
 
+  // Rota pública sem cookie do Supabase: não há sessão para renovar, então nem cria o cliente.
+  if (!regra && !temCookieDoSupabase(request)) return NextResponse.next({ request });
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(env.supabaseUrl!, env.supabasePublishableKey!, {
@@ -37,6 +40,11 @@ export async function atualizarSessao(request: NextRequest) {
 
   if (regra && !data?.claims) return redirecionarParaEntrar(request);
   return response;
+}
+
+/** Os cookies de sessão do @supabase/ssr se chamam sb-<projeto>-auth-token (e partes .0, .1...). */
+function temCookieDoSupabase(request: NextRequest) {
+  return request.cookies.getAll().some(({ name }) => name.startsWith("sb-"));
 }
 
 function redirecionarParaEntrar(request: NextRequest) {

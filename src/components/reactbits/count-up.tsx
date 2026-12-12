@@ -253,7 +253,9 @@ export default function CountUp({
     return buildRoll(a, b, !!play?.spin, { compact, decimals, places, separator, decimalSeparator });
   }, [mode, play, startValue, endValue, compact, decimals, places, separator, decimalSeparator]);
 
-  const [initialText] = useState(() => formatValue(startValue));
+  // VerdAgro: o HTML do servidor sai com o valor final (leitores sem JavaScript e buscadores
+  // veem o número real); no cliente, o efeito abaixo volta ao início antes de pintar e anima.
+  const [initialText] = useState(() => formatValue(endValue));
   const latestRef = useRef<Live | null>(null);
 
   useIsoLayoutEffect(() => {

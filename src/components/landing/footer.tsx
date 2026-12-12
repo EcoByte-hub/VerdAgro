@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { SITE } from "@/lib/site";
 import { nav } from "./content";
 
 export function Footer() {
@@ -10,7 +11,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Logo variant="negative" wordmarkClassName="text-[1.6rem]" />
             <p className="mt-5 text-sm leading-relaxed text-palha/60">
-              Plataforma de inteligência ambiental e comercialização de créditos de carbono no agronegócio.
+              {SITE.descricao} O VerdAgro não emite nem vende créditos.
             </p>
           </div>
 
@@ -20,9 +21,6 @@ export function Footer() {
                 {n.label}
               </Link>
             ))}
-            <Link href="/styleguide" className="text-palha/70 transition-colors hover:text-broto">
-              Styleguide
-            </Link>
           </nav>
         </div>
 

@@ -71,6 +71,19 @@ const registroSchema = z.object({
   model: z.string().nullable(),
 });
 
+/** Quantos diagnósticos o produtor gerou, em todas as propriedades, desde `desde` (ISO). */
+export async function contarDiagnosticosDesde(sessao: Sessao, desde: string): Promise<number> {
+  if (sessao.modo === "demo") return 0;
+  const supabase = await createClient();
+  const { count, error } = await supabase
+    .from("diagnostics")
+    .select("id, properties!inner(owner_id)", { count: "exact", head: true })
+    .eq("properties.owner_id", sessao.id)
+    .gte("created_at", desde);
+  if (error) throw error;
+  return count ?? 0;
+}
+
 /** Lê o snapshot salvo. Não chama as integrações que geram o diagnóstico. */
 export async function obterUltimoDiagnostico(
   sessao: Sessao,

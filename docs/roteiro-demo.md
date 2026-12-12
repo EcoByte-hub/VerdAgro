@@ -28,7 +28,7 @@ No modo demonstração, a negociação existente pode ser consultada, mas respos
 - [ ] Projeto Supabase de produção **ativo** (o plano gratuito pausa após 7 dias sem uso)
 - [ ] Migrations aplicadas na produção (`npx supabase db push`), inclusive a do Realtime de interesses
 - [ ] `npm run db:verificar` passando no ambiente local
-- [ ] Variáveis na Vercel: Supabase, Copernicus, Anthropic
+- [ ] Variáveis no Railway: Supabase, Copernicus, Z.AI (ou Anthropic)
 - [ ] Diagnóstico da Fazenda Boa Vista gerado uma vez com satélite e IA reais (fica salvo)
 - [ ] Cota do Copernicus com saldo no mês
 - [ ] Testar o roteiro completo no notebook **e** no celular

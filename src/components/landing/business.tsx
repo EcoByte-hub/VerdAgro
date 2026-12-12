@@ -1,6 +1,6 @@
 import { ArrowUpRight, Building2, FolderKanban, Handshake, Tractor } from "lucide-react";
 import GlareHover from "@/components/reactbits/glare-hover";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import { business, differentials, expansion } from "./content";
 
 const ICONS = [Tractor, Building2, Handshake, FolderKanban];
@@ -18,7 +18,7 @@ export function Business() {
           </div>
           <p className="lead lg:pb-2">
             Atraímos produtores com cadastro e diagnóstico gratuitos e monetizamos principalmente serviços
-            empresariais, gestão de projetos e intermediação.
+            empresariais e gestão de projetos. Comissão, só no futuro e se a validação jurídica permitir.
           </p>
         </div>
 
@@ -71,7 +71,7 @@ export function Business() {
           <div>
             <span className="eyebrow text-musgo">Diferenciais</span>
             <h3 className="mt-5 font-display text-4xl leading-[1.05] text-mata-900 sm:text-5xl">
-              A estrutura que vem <em className="font-light text-musgo">antes do marketplace.</em>
+              A estrutura que vem <em className="font-light text-musgo">antes da negociação.</em>
             </h3>
           </div>
           <div className="rail gap-4 sm:grid-cols-2">

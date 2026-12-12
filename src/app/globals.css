@@ -64,6 +64,13 @@
       transform: translateY(14px);
     }
   }
+  /* Título do hero subindo dentro da própria linha (sem opacidade: o texto aparece já no HTML) */
+  --animate-subir: subir 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes subir {
+    from {
+      transform: translateY(0.6em);
+    }
+  }
   /* Barras de gráfico crescendo a partir da base */
   --animate-crescer: crescer 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   @keyframes crescer {

@@ -3,7 +3,7 @@
 ## Visão geral
 
 ```
-Navegador ──► Vercel (Next.js 16)
+Navegador ──► Railway (Next.js 16)
                ├─ proxy.ts ............ renova sessão Supabase e protege rotas
                ├─ Server Components ... páginas (lêem dados via lib/dados)
                ├─ Server Actions ...... login, cadastro, propriedade, diagnóstico, interesse

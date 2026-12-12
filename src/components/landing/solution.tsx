@@ -15,7 +15,7 @@ import {
   Tractor,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import SpotlightCard from "@/components/reactbits/spotlight-card";
 import { audiences, modules } from "./content";
 

@@ -5,7 +5,18 @@ import { AcessoDemo } from "@/components/auth/acesso-demo";
 import { FormEntrar } from "@/components/auth/form-entrar";
 import { integrations } from "@/lib/env";
 
-export const metadata: Metadata = { title: "Entrar" };
+export const metadata: Metadata = {
+  title: "Entrar",
+  description: "Acesse o VerdAgro como produtor rural, empresa compradora ou administrador.",
+  alternates: { canonical: "/entrar" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "VerdAgro",
+    url: "/entrar",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+  },
+};
 
 export default function EntrarPage() {
   const demo = !integrations.supabase;
@@ -33,10 +44,14 @@ export default function EntrarPage() {
               Cadastre-se
             </Link>
           </p>
-          <p className="rounded-xl bg-areia/60 p-3 text-xs text-tinta-soft">
-            Usuários de demonstração do seed: <code>produtor@demo.verdagro.app</code>,{" "}
-            <code>empresa@demo.verdagro.app</code> · senha <code>verdagro-demo</code>
-          </p>
+          {/* Contas do seed só na tela quando o time pede (MOSTRAR_USUARIOS_DEMO=1): senha pública
+              em produção deixa qualquer pessoa entrar como produtor ou empresa. */}
+          {process.env.MOSTRAR_USUARIOS_DEMO === "1" && (
+            <p className="rounded-xl bg-areia/60 p-3 text-xs text-tinta-soft">
+              Usuários de demonstração do seed: <code>produtor@demo.verdagro.app</code>,{" "}
+              <code>empresa@demo.verdagro.app</code> · senha <code>verdagro-demo</code>
+            </p>
+          )}
         </div>
       )}
     </>

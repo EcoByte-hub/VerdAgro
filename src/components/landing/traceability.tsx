@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { BadgeCheck, CircleDashed, Scale, ShieldCheck } from "lucide-react";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import { stages, trust } from "./content";
 
 const KIND = {

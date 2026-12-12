@@ -23,7 +23,7 @@ export async function obterSessao(): Promise<Sessao | null> {
 
   if (!integrations.supabase) {
     const papel = (await cookies()).get(COOKIE_DEMO)?.value as Papel | undefined;
-    if (!papel || !(papel in USUARIOS_DEMO)) return null;
+    if (!papel || !Object.hasOwn(USUARIOS_DEMO, papel)) return null;
     const u = USUARIOS_DEMO[papel];
     return { modo: "demo", id: u.id, nome: u.nome, organizacao: u.organizacao, papel };
   }

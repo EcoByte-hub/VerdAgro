@@ -12,7 +12,7 @@ O diagnóstico só falava com a Claude API. O time tem uma chave da Z.AI e quer 
 - Antes da validação, os textos perdem Markdown (a tela mostra texto simples). Depois dela, saem itens repetidos e o ponto final dos itens curtos.
 - `reasoning_effort: "low"`. No teste com a Fazenda Boa Vista, `high` levou 82 s, contra 17 a 23 s com `low`, com qualidade equivalente.
 - `finish_reason: "sensitive"` (filtro de conteúdo) vira `DiagnosticoRecusadoError`; `length` é erro.
-- Proteção da chave: só no servidor (`server-only`, sem prefixo `NEXT_PUBLIC_`), em `.env.local` (ignorado pelo Git) ou como variável sensível na Vercel. As mensagens de erro levam status e código da Z.AI, nunca cabeçalhos, corpo enviado ou a chave. O servidor E2E zera `ZAI_API_KEY`.
+- Proteção da chave: só no servidor (`server-only`, sem prefixo `NEXT_PUBLIC_`), em `.env.local` (ignorado pelo Git) ou como variável do serviço no Railway. As mensagens de erro levam status e código da Z.AI, nunca cabeçalhos, corpo enviado ou a chave. O servidor E2E zera `ZAI_API_KEY`.
 - A origem salva em `diagnostics.sources.ia` passa a aceitar `"zai"`; a tela mostra "IA: GLM · Z.AI".
 
 ## Consequências

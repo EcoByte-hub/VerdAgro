@@ -12,6 +12,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "indexnow": "node scripts/indexnow.mjs",
     "test:watch": "vitest",
     "e2e": "playwright test",
     "format": "prettier --write .",

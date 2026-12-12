@@ -1,5 +1,5 @@
 import { BadgeCheck, Building2, Sprout } from "lucide-react";
-import AnimatedContent from "@/components/reactbits/animated-content";
+import { Revelar as AnimatedContent } from "./revelar";
 import { carbonBasics } from "./content";
 
 const STEP_ICONS = [Sprout, BadgeCheck, Building2];

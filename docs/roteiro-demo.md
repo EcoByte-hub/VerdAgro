@@ -6,7 +6,7 @@ Jornada completa do MVP, em 7 passos (documento de concepção, seção 10). Use
 |---|---|---|---|---|
 | 1 | Cadastro | Produtor | *Nova propriedade* → desenhar no mapa (ou "Usar polígono da fazenda demonstrativa") | Área calculada em tempo real, práticas com ano de início |
 | 2 | Diagnóstico | Produtor | Propriedade → **Gerar diagnóstico** | Satélite + clima + IA; práticas, oportunidades, documentos; aviso de caráter preliminar |
-| 3 | Projeto | Produtor | Cadastro de projeto + evidências | Prática, área, metodologia de referência, anexos |
+| 3 | Projeto | Produtor | Oportunidade do diagnóstico → **Criar projeto** + evidências | Descrição, objetivo e metodologia já vêm sugeridos pelo diagnóstico; o produtor revisa, informa a área e anexa evidências |
 | 4 | Marketplace | — | *Marketplace* | Projeto aparece com estágio (tracejado = estimativa) |
 | 5 | Empresa | Empresa | *Marketplace* → filtros → projeto | Localização aproximada, linha do tempo, "nenhum crédito emitido" |
 | 6 | Negociação | Empresa | **Manifestar interesse** (no modo demonstração, "Culturas de cobertura" já aparece com o interesse enviado: use outro projeto) | Mensagem e volume de referência; a empresa pode retirar o interesse e, se o produtor recusar, mandar uma nova proposta |

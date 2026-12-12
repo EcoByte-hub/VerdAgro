@@ -31,6 +31,7 @@ type Estatisticas = {
   origem: Contagem;
   contas_produtor: number;
   propriedades: number;
+  citacoes_pendentes?: number;
   citacoes: { nome: string; cidade: string | null; uf: string | null; area: string | null; culturas: string[]; comentario: string | null }[];
 };
 
@@ -138,7 +139,10 @@ async function Conteudo() {
       <section className="mt-6 rounded-3xl bg-mata-900 p-6 text-palha">
         <h2 className="eyebrow text-broto">O que disseram (com autorização)</h2>
         {e.citacoes.length === 0 ? (
-          <p className="mt-3 text-palha/70">Nenhum depoimento autorizado ainda.</p>
+          <p className="mt-3 text-palha/70">
+            Nenhum depoimento publicado ainda.
+            {e.citacoes_pendentes ? ` ${e.citacoes_pendentes} aguardando revisão da equipe.` : ""}
+          </p>
         ) : (
           <ul className="mt-4 grid gap-4">
             {e.citacoes.map((c, i) => (

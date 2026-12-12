@@ -2,7 +2,9 @@
 
 > O VerdAgro é uma plataforma de inteligência ambiental e vitrine de projetos de carbono que conecta produtores rurais e cooperativas a empresas compradoras. Não emite, não compra e não vende créditos.
 
-**No ar:** https://verdagro-production.up.railway.app (Railway, com Supabase)
+**No ar:** https://verdagro.app.br (Railway, com Supabase). O endereço `verdagro-production.up.railway.app` continua respondendo.
+
+**Pesquisa com produtores:** https://verdagro.app.br/pesquisa (painel agregado em `/pesquisa/painel`). Use `?ref=nome` para registrar quem trouxe a resposta.
 
 **Categoria:** Economia Verde · **Segmento:** AgTech + ClimateTech · **Modelo:** B2B2C
 **Contexto:** projeto do squad **EcoByte** para o **HackBrasil** · A landing page é a página inicial (`/`) da plataforma, trazida de [EcoByte-hub/VerdAgroLP](https://github.com/EcoByte-hub/VerdAgroLP)

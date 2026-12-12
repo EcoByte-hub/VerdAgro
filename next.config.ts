@@ -80,6 +80,18 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: cabecalhosDeSeguranca }];
   },
+  // www.verdagro.app.br -> verdagro.app.br (301). O DNS aponta o www para o mesmo serviço, então o
+  // redirecionamento é feito aqui e não depende de proxy da Cloudflare.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.verdagro.app.br" }],
+        destination: "https://verdagro.app.br/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

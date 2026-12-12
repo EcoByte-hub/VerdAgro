@@ -37,6 +37,8 @@ cp .env.example .env.local   # preencha NEXT_PUBLIC_SUPABASE_URL e ..._PUBLISHAB
 npm run dev
 ```
 
+Estas contas e a senha `verdagro-demo` existem só no Supabase local criado por `npm run db:start`. Não use essas senhas em produção.
+
 Usuários do seed (senha `verdagro-demo`):
 
 | E-mail | Papel |
@@ -44,7 +46,6 @@ Usuários do seed (senha `verdagro-demo`):
 | `produtor@demo.verdagro.app` | Produtor (Fazenda Boa Vista, 200 ha) |
 | `coop@demo.verdagro.app` | Produtor (cooperativa com projetos extras) |
 | `empresa@demo.verdagro.app` | Empresa compradora |
-| `admin@demo.verdagro.app` | Administrador |
 
 Outros comandos do banco:
 

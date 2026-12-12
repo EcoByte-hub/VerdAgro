@@ -1,11 +1,11 @@
-import type { Diagnostico } from "@/lib/diagnostico/schema";
+import type { DiagnosticoGerado } from "@/lib/diagnostico/schema";
 
 /**
  * Diagnóstico DEMONSTRATIVO da Fazenda Boa Vista. Usado quando a IA não está
  * configurada ou falha, para que a demo nunca quebre. Exibido com o selo
  * "Dados demonstrativos".
  */
-export const DIAGNOSTICO_DEMO: Diagnostico = {
+export const DIAGNOSTICO_DEMO: DiagnosticoGerado = {
   resumo:
     "A Fazenda Boa Vista já adota plantio direto e rotação soja-milho, duas práticas valorizadas em projetos de manejo agrícola. O satélite indica solo pouco coberto na estação seca, o que abre espaço para culturas de cobertura na entressafra. Antes de pensar em um projeto, é preciso comprovar o histórico de manejo e definir a linha de base.",
   leituraIndicadores: [
@@ -43,6 +43,12 @@ export const DIAGNOSTICO_DEMO: Diagnostico = {
       descricao:
         "Semear braquiária ou mix de cobertura junto ou após o milho safrinha mantém o solo protegido na seca e tende a aumentar a matéria orgânica.",
       prioridade: "alta",
+      rascunhoProjeto: {
+        descricao:
+          "Semear braquiária ou mix de plantas de cobertura junto ou logo após a colheita do milho safrinha, nos talhões de soja e milho. A cobertura fica no campo durante a estação seca e vira palhada para o plantio direto da safra seguinte.",
+        objetivo:
+          "Manter o solo coberto na entressafra, reduzir a erosão e aumentar a matéria orgânica do solo.",
+      },
     },
     {
       titulo: "Registro detalhado do manejo do solo",
@@ -50,6 +56,11 @@ export const DIAGNOSTICO_DEMO: Diagnostico = {
       descricao:
         "Organizar análises de solo e registros de adubação por talhão fortalece qualquer projeto futuro e ajuda a definir a linha de base.",
       prioridade: "media",
+      rascunhoProjeto: {
+        descricao:
+          "Fazer análises de solo periódicas em todos os talhões e registrar adubação, calagem e operações de manejo por safra. Os registros ficam organizados na plataforma junto das evidências do projeto.",
+        objetivo: "Criar a linha de base do solo e comprovar o histórico de manejo da área.",
+      },
     },
   ],
   pontosAComprovar: [

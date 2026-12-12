@@ -114,6 +114,40 @@ describe("gerarDiagnosticoComZai", () => {
     expect(mensagens[3].content).toContain("proximasEtapas");
   });
 
+  it("pede correção quando falta o rascunho do projeto e formata o rascunho como frases", async () => {
+    const semRascunho = {
+      ...DIAGNOSTICO_DEMO,
+      oportunidades: DIAGNOSTICO_DEMO.oportunidades.map(({ titulo, pratica, descricao, prioridade }) => ({
+        titulo,
+        pratica,
+        descricao,
+        prioridade,
+      })),
+    };
+    const [primeira] = DIAGNOSTICO_DEMO.oportunidades;
+    const comRascunhoSemPontuacao = {
+      ...DIAGNOSTICO_DEMO,
+      oportunidades: [
+        {
+          ...primeira,
+          rascunhoProjeto: { descricao: "semear braquiária após o milho", objetivo: "cobrir o solo" },
+        },
+      ],
+    };
+    const fetch = simularFetch(
+      resposta(JSON.stringify(semRascunho)),
+      resposta(JSON.stringify(comRascunhoSemPontuacao)),
+    );
+    const { diagnostico } = await gerarDiagnosticoComZai("x", opcoes);
+
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(corpo(fetch, 1).messages[3].content).toContain("rascunhoProjeto");
+    expect(diagnostico.oportunidades[0].rascunhoProjeto).toEqual({
+      descricao: "Semear braquiária após o milho.",
+      objetivo: "Cobrir o solo.",
+    });
+  });
+
   it("desiste depois de uma correção sem sucesso", async () => {
     const fetch = simularFetch(resposta("sem json"), resposta('{"resumo": 1}'));
     await expect(gerarDiagnosticoComZai("x", opcoes)).rejects.toThrow(/fora do formato após correção/);
